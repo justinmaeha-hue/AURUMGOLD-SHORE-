@@ -1,2 +1,0 @@
-# AURUMGOLD-SHORE-
-AurumGoldShore
