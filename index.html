@@ -3,557 +3,682 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b16">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>Aurum Gold Shore</title>
 
 <style>
 :root{
-  --gold:#e8bd58;
-  --gold2:#ffdf91;
-  --green:#102c20;
-  --bg:#f5f4f0;
+  --gold:#d6a83d;
+  --gold-light:#f8e2a0;
+  --black:#171717;
   --white:#fff;
-  --text:#20251f;
+  --bg:#f8f7f4;
+  --border:#e9e3d5;
   --muted:#777;
-  --border:#e8e4d9;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
   font-family:Arial,sans-serif;
   background:var(--bg);
-  color:var(--text);
+  color:var(--black);
 }
-button,input,select,textarea{font:inherit}
+button,input,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
+
 header{
-  background:#10251b;
-  color:white;
-  padding:13px 17px;
+  background:white;
+  padding:12px 15px;
   display:flex;
+  justify-content:center;
   align-items:center;
-  gap:13px;
+  border-bottom:1px solid var(--border);
 }
-.logo{
-  width:80px;
-  height:65px;
+.header-logo{
+  width:100%;
+  max-width:390px;
+  height:110px;
   object-fit:contain;
 }
-.brand h2{
-  margin:0;
-  color:var(--gold2);
-  font-size:19px;
-}
-.brand small{color:#d4c8a7}
+
 main{
   max-width:850px;
   margin:auto;
-  padding:15px;
+  padding:14px;
 }
 .card{
   background:white;
-  border-radius:15px;
-  padding:17px;
-  margin-bottom:14px;
   border:1px solid var(--border);
+  border-radius:16px;
+  padding:17px;
+  margin-bottom:15px;
 }
 .hero{
-  background:linear-gradient(140deg,#10291d,#1b4630);
-  color:white;
+  background:white;
+  border:1px solid var(--border);
   border-radius:18px;
   text-align:center;
-  padding:25px 15px;
+  padding:20px 13px 25px;
 }
-.hero img{
+.hero-logo{
   width:100%;
-  max-width:340px;
-  height:190px;
+  max-width:550px;
+  height:280px;
   object-fit:contain;
+  display:block;
+  margin:auto;
 }
 .hero h1{
-  color:var(--gold2);
+  color:#9b701e;
   font-size:25px;
+  margin:8px 0;
 }
-.hero p{color:#e7e3d6;line-height:1.6}
-h3{color:#173b29}
+.hero p{
+  color:#666;
+  line-height:1.7;
+}
+h3{color:#8b681e}
 .goldbtn{
-  background:linear-gradient(110deg,#f9d77e,#d8a934);
   border:0;
-  padding:13px 19px;
-  border-radius:30px;
+  background:linear-gradient(110deg,#f9df9c,#d2a33b);
+  color:#201a0d;
   font-weight:bold;
-  color:#27200d;
+  padding:14px 20px;
+  border-radius:30px;
+  margin:5px 3px;
 }
-.darkbtn{
-  background:#183a28;
-  color:white;
+.blackbtn{
   border:0;
-  padding:12px 18px;
-  border-radius:9px;
+  background:#191919;
+  color:white;
+  padding:13px 20px;
+  border-radius:30px;
+  margin:5px 3px;
 }
-input,select,textarea{
+input,textarea{
+  display:block;
   width:100%;
-  padding:13px;
-  margin:7px 0;
-  border:1px solid #ddd;
-  border-radius:9px;
+  border:1px solid #dedbd3;
+  border-radius:10px;
+  padding:14px;
+  margin:8px 0 15px;
+  outline:none;
   background:white;
 }
-label{font-size:13px;font-weight:bold}
+input:focus,textarea:focus{
+  border-color:var(--gold);
+}
+label{
+  font-weight:bold;
+  font-size:13px;
+}
+.phone-wrap{
+  display:flex;
+  align-items:center;
+  border:1px solid #dedbd3;
+  border-radius:10px;
+  margin:8px 0 15px;
+  overflow:hidden;
+  background:white;
+}
+.phone-prefix{
+  padding:13px 10px;
+  background:#f5f1e7;
+  white-space:nowrap;
+  font-weight:bold;
+  color:#80601b;
+  border-right:1px solid var(--border);
+}
+.phone-wrap input{
+  border:0;
+  margin:0;
+  min-width:0;
+}
+.notice{
+  padding:14px;
+  border-radius:10px;
+  background:#fff8e8;
+  border-left:4px solid var(--gold);
+  line-height:1.6;
+  margin:12px 0;
+}
 .grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;
 }
 .stat{
-  background:#fff8e7;
-  border-radius:12px;
   padding:15px;
-  border:1px solid #f0e0b8;
+  background:#fff9eb;
+  border:1px solid #f0e4c6;
+  border-radius:12px;
 }
 .stat strong{
   display:block;
-  font-size:22px;
-  color:#9c7119;
+  color:#9a701e;
+  font-size:23px;
   margin-top:8px;
 }
 .product{
   background:white;
   border:1px solid var(--border);
-  border-radius:12px;
+  border-radius:13px;
   padding:10px;
+  min-width:0;
 }
 .product img{
   width:100%;
   height:180px;
   object-fit:contain;
-  background:#f8f7f3;
+  background:#faf9f6;
   border-radius:9px;
 }
-.product h4{margin:10px 0 5px}
+.product h4{margin:10px 0}
 .muted{color:var(--muted);font-size:13px}
-.notice{
-  padding:13px;
-  background:#fff8e7;
-  border-left:4px solid var(--gold);
-  border-radius:7px;
-  line-height:1.6;
-  margin:12px 0;
+.record{
+  padding:13px 0;
+  border-bottom:1px solid #eee;
+  overflow-wrap:anywhere;
+}
+.badge{
+  display:inline-block;
+  background:#fff0c8;
+  color:#8b681e;
+  border-radius:20px;
+  padding:6px 11px;
+  font-size:11px;
 }
 .nav{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  background:white;
-  border-top:1px solid var(--border);
   position:sticky;
   bottom:0;
-  padding:8px 2px;
   z-index:5;
+  background:white;
+  border-top:1px solid var(--border);
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  padding:7px 0;
 }
 .nav button{
   border:0;
   background:white;
   color:#888;
   font-size:11px;
-  padding:8px 1px;
+  padding:6px 1px;
 }
-.nav button.active{color:#b17e18}
-.nav span{display:block;font-size:21px;margin-bottom:3px}
-.row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
+.nav button.active{color:#b17c17}
+.nav span{
+  display:block;
+  font-size:22px;
+  margin-bottom:4px;
 }
-.record{
-  padding:13px 0;
-  border-bottom:1px solid #eee;
+a{color:#9a701e}
+footer{
+  text-align:center;
+  padding:22px;
+  color:#777;
+  font-size:12px;
 }
-.badge{
-  background:#fff1ca;
-  color:#8c6410;
-  border-radius:20px;
-  padding:5px 9px;
-  font-size:11px;
-}
-footer{text-align:center;padding:20px;color:#777}
 .modal{
   position:fixed;
   inset:0;
-  background:#0009;
+  background:#0008;
   display:flex;
   align-items:center;
   justify-content:center;
-  z-index:20;
   padding:20px;
+  z-index:20;
 }
 .modalbox{
   background:white;
-  border-radius:15px;
-  max-width:400px;
+  border-radius:17px;
+  padding:24px;
+  max-width:390px;
   width:100%;
-  padding:22px;
   text-align:center;
 }
-@media(max-width:400px){
- .grid{grid-template-columns:1fr 1fr}
- .product img{height:145px}
- .hero img{height:155px}
+@media(max-width:450px){
+  .header-logo{height:100px}
+  .hero-logo{height:230px}
+  .product img{height:145px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header>
-  <img class="logo"
-    src="file_00000000a34881fabf1a171b91cebef3.png"
-    alt="Aurum Gold Shore">
-  <div class="brand">
-    <h2>AURUM GOLD SHORE</h2>
-    <small>DISCOVER • EXPLORE • SHOP</small>
-  </div>
+  <img class="header-logo"
+  src="file_00000000a34881fabf1a171b91cebef3.png"
+  alt="Aurum Gold Shore complete logo">
 </header>
 
 <main>
 
-<!-- PUBLIC HOMEPAGE -->
+<!-- HOMEPAGE -->
 <section id="home">
-  <div class="hero">
-    <img src="file_00000000a34881fabf1a171b91cebef3.png"
-         alt="Aurum Gold Shore logo">
-    <h1>WELCOME TO AURUM GOLD SHORE</h1>
-    <p>
-      Discover our products, manage your customer account,
-      submit payment confirmations and access customer support.
-    </p>
-    <button class="goldbtn" onclick="show('register')">
-      CREATE ACCOUNT
-    </button>
-    <button class="darkbtn" onclick="show('login')">
-      LOGIN
-    </button>
-  </div>
 
-  <div class="card">
-    <h3>ABOUT OUR PLATFORM</h3>
-    <p>
-      Aurum Gold Shore provides a customer shopping platform
-      with account management, product ordering, payment
-      verification and customer support.
-    </p>
-    <div class="notice">
-      <b>Customer information</b><br>
-      All payments are subject to verification. Account
-      balances must represent actual verified funds or
-      clearly identified customer credits.
-    </div>
-  </div>
+<div class="hero">
 
-  <div class="card">
-    <h3>ANNOUNCEMENTS</h3>
-    <div id="publicNews">Welcome to Aurum Gold Shore.</div>
+  <!-- LARGE COMPLETE LOGO -->
+  <img class="hero-logo"
+  src="file_00000000a34881fabf1a171b91cebef3.png"
+  alt="Aurum Gold Shore">
+
+  <h1>AURUM GOLD SHORE</h1>
+
+  <p>
+    Welcome to Aurum Gold Shore.
+    Discover our products, manage your account,
+    track transactions and connect with our support team.
+  </p>
+
+  <button class="goldbtn" onclick="show('register')">
+    CREATE ACCOUNT
+  </button>
+
+  <button class="blackbtn" onclick="show('login')">
+    LOGIN
+  </button>
+
+</div>
+
+<div class="card">
+  <h3>ABOUT AURUM GOLD SHORE</h3>
+  <p>
+    Aurum Gold Shore provides a customer platform for
+    product browsing, purchasing, account management,
+    payment verification and customer support.
+  </p>
+  <div class="notice">
+    <b>Customer protection</b><br>
+    Payments must be verified before funds are credited.
+    All account transactions are recorded.
   </div>
+</div>
+
+<div class="card">
+  <h3>ANNOUNCEMENTS</h3>
+  <div id="publicNews">
+    Welcome to Aurum Gold Shore. Stay updated with our announcements.
+  </div>
+</div>
+
 </section>
 
-<!-- REGISTER -->
+<!-- REGISTRATION -->
 <section id="register" class="card hidden">
-  <h3>CREATE ACCOUNT</h3>
-  <form id="registerForm">
-    <label>Full name</label>
-    <input id="regName" required placeholder="Enter full name">
-    <label>Phone number</label>
-    <input id="regPhone" required placeholder="Phone number">
-    <label>Email address</label>
-    <input id="regEmail" type="email" placeholder="Email">
-    <label>Password</label>
-    <input id="regPassword" type="password"
-      required minlength="10" placeholder="Create password">
-    <label>Referral code</label>
-    <input id="regReferral" placeholder="Optional referral code">
-    <button class="goldbtn">REGISTER</button>
-  </form>
-  <p class="muted">Your account will be created after secure server verification.</p>
-  <button class="darkbtn" onclick="show('login')">Already registered? Login</button>
+
+<h3>CREATE YOUR ACCOUNT</h3>
+
+<form id="registerForm">
+
+<label>Phone number</label>
+<div class="phone-wrap">
+  <div class="phone-prefix">🇵🇬 +675</div>
+  <input id="regPhone"
+  type="tel"
+  inputmode="numeric"
+  maxlength="8"
+  pattern="[0-9]{8}"
+  placeholder="Your PNG number"
+  required>
+</div>
+
+<label>Create password</label>
+<input id="regPassword"
+type="password"
+minlength="10"
+placeholder="Create your password"
+required>
+
+<label>Invitation referral code</label>
+<input id="regReferral"
+placeholder="Enter invitation code (optional)">
+
+<button class="goldbtn" type="submit">
+REGISTER NOW
+</button>
+
+</form>
+
+<p class="muted">
+Already have an account?
+<a href="#" onclick="show('login')">Login here</a>
+</p>
+
 </section>
 
 <!-- LOGIN -->
 <section id="login" class="card hidden">
-  <h3>ACCOUNT LOGIN</h3>
-  <form id="loginForm">
-    <input id="loginPhone" placeholder="Phone number" required>
-    <input id="loginPassword" type="password"
-      placeholder="Password" required>
-    <button class="goldbtn">LOGIN</button>
-  </form>
+
+<h3>ACCOUNT LOGIN</h3>
+
+<form id="loginForm">
+
+<label>Phone number</label>
+<div class="phone-wrap">
+  <div class="phone-prefix">🇵🇬 +675</div>
+  <input id="loginPhone"
+  type="tel"
+  inputmode="numeric"
+  maxlength="8"
+  pattern="[0-9]{8}"
+  placeholder="Your PNG number"
+  required>
+</div>
+
+<label>Password</label>
+<input id="loginPassword"
+type="password"
+placeholder="Enter your password"
+required>
+
+<button class="goldbtn" type="submit">
+LOGIN
+</button>
+
+</form>
+
+<p class="muted">
+New customer?
+<a href="#" onclick="show('register')">Create account</a>
+</p>
+
 </section>
 
 <!-- CUSTOMER DASHBOARD -->
 <section id="dashboard" class="hidden">
 
-  <div class="card">
-    <div class="row">
-      <div>
-        <small class="muted">WELCOME BACK</small>
-        <h2 id="customerName">Customer</h2>
-      </div>
-      <span class="badge">CUSTOMER</span>
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <small class="muted">WELCOME</small>
+      <h2 id="customerName">Customer</h2>
     </div>
+    <span class="badge">MEMBER</span>
+  </div>
+</div>
+
+<!-- WALLET -->
+<div class="card">
+  <small>ACCOUNT BALANCE</small>
+  <h1 id="walletBalance">PGK 0.00</h1>
+  <p class="muted" id="cumulative">
+    Verified transaction total: PGK 0.00
+  </p>
+
+  <button class="goldbtn" onclick="tab('withdraw')">
+    WITHDRAW
+  </button>
+
+  <button class="goldbtn" onclick="tab('recharge')">
+    RECHARGE
+  </button>
+</div>
+
+<div class="grid">
+  <div class="stat">
+    <small>INVITED MEMBERS</small>
+    <strong id="teamCount">0</strong>
+  </div>
+  <div class="stat">
+    <small>PRODUCT PURCHASES</small>
+    <strong id="purchaseCount">0</strong>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products" class="card">
+  <h3>OUR PRODUCTS</h3>
+  <p class="muted">Explore our available products.</p>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<!-- WALLET PAGE -->
+<section id="wallet" class="card hidden">
+  <h3>MY WALLET</h3>
+  <div class="stat">
+    Available balance
+    <strong id="walletBalance2">PGK 0.00</strong>
+  </div>
+  <div id="walletRecords"></div>
+</section>
+
+<!-- RECHARGE -->
+<section id="recharge" class="card hidden">
+  <h3>RECHARGE ACCOUNT</h3>
+
+  <div class="notice">
+    <b>Bank account details</b><br>
+    Account name: Jacob Martin<br>
+    Account number: 0001466960
   </div>
 
-  <div class="card" style="background:linear-gradient(120deg,#ffdf9c,#fff1d3)">
-    <small>ACCOUNT BALANCE</small>
-    <h1 id="walletBalance">PGK 0.00</h1>
-    <p id="cumulative">Verified transaction total: PGK 0.00</p>
-    <button class="goldbtn" onclick="tab('withdraw')">WITHDRAWAL REQUEST</button>
-    <button class="goldbtn" onclick="tab('recharge')">RECHARGE</button>
-  </div>
+  <form id="paymentForm">
 
-  <div class="grid">
-    <div class="stat">
-      <small>INVITATIONS</small>
-      <strong id="teamCount">0</strong>
-    </div>
-    <div class="stat">
-      <small>PRODUCT PURCHASES</small>
-      <strong id="purchaseCount">0</strong>
-    </div>
-  </div>
+    <label>Amount transferred (PGK)</label>
+    <input id="paymentAmount"
+    type="number" min="1" step="0.01" required>
 
-  <!-- PRODUCTS -->
-  <section id="products" class="card">
-    <h3>OUR PRODUCTS</h3>
-    <p class="muted">Explore our available product collection.</p>
-    <div class="grid" id="productGrid"></div>
-  </section>
+    <label>Transaction reference</label>
+    <input id="paymentReference" required>
 
-  <!-- WALLET -->
-  <section id="wallet" class="card hidden">
-    <h3>MY WALLET</h3>
-    <div class="stat">
-      Available balance
-      <strong id="walletBalance2">PGK 0.00</strong>
-    </div>
-    <div class="record">Balance bill</div>
-    <div class="record">Recharge records</div>
-    <div class="record">Withdrawal records</div>
-    <div class="record">Purchase records</div>
-  </section>
+    <label>Payment confirmation screenshot</label>
+    <input id="paymentImage"
+    type="file" accept="image/*" required>
 
-  <!-- RECHARGE -->
-  <section id="recharge" class="card hidden">
-    <h3>RECHARGE / PAYMENT</h3>
+    <button class="goldbtn">SUBMIT PAYMENT</button>
 
-    <div class="notice">
-      <b>Bank transfer details</b><br>
-      Account name: Jacob Martin<br>
-      Account number: 0001466960
-    </div>
+  </form>
 
-    <p>After making an external transfer, submit your confirmation below.</p>
+  <p class="muted">
+    Your payment will remain pending until verified.
+  </p>
+</section>
 
-    <form id="paymentForm">
-      <label>Transfer amount (PGK)</label>
-      <input id="paymentAmount" type="number" min="1" step=".01" required>
+<!-- WITHDRAWAL -->
+<section id="withdraw" class="card hidden">
 
-      <label>Transaction reference</label>
-      <input id="paymentReference" required>
+<h3>WITHDRAWAL REQUEST</h3>
 
-      <label>Upload confirmation screenshot</label>
-      <input id="paymentImage" type="file" accept="image/*" required>
+<div class="notice">
+  Minimum withdrawal: <b>K40</b><br>
+  Submission hours: <b>10:30 AM – 4:30 PM</b><br>
+  Processing target: <b>24 hours</b><br>
+  All requests require administrator approval.
+</div>
 
-      <button class="goldbtn">SUBMIT PAYMENT</button>
-    </form>
-    <p class="muted">
-      Funds are credited only after actual payment verification.
-      Do not submit another person's transaction screenshot.
-    </p>
-  </section>
+<form id="withdrawForm">
 
-  <!-- WITHDRAW -->
-  <section id="withdraw" class="card hidden">
-    <h3>WITHDRAWAL</h3>
+<label>Amount</label>
+<input id="withdrawAmount"
+type="number" min="40" required>
 
-    <div class="notice">
-      Minimum withdrawal: <b>K40</b><br>
-      Submission hours: <b>10:30 AM – 4:30 PM</b><br>
-      Processing target: <b>24 hours</b><br>
-      All requests require administrator approval.
-    </div>
+<label>Account name</label>
+<input id="withdrawName" required>
 
-    <form id="withdrawForm">
-      <label>Withdrawal amount</label>
-      <input id="withdrawAmount" type="number" min="40" required>
-      <label>Bank account name</label>
-      <input id="withdrawName" required>
-      <label>Bank account number</label>
-      <input id="withdrawAccount" required>
-      <button class="goldbtn">SUBMIT WITHDRAWAL</button>
-    </form>
-    <p class="muted">
-      Requests remain pending until approved. The account
-      must have sufficient verified withdrawable funds.
-    </p>
-  </section>
+<label>Bank account number</label>
+<input id="withdrawAccount" required>
 
-  <!-- REFERRALS -->
-  <section id="referral" class="card hidden">
-    <h3>MY TEAM</h3>
-    <div class="stat">
-      My invitation code
-      <strong id="myCode">Loading...</strong>
-    </div>
-    <label>Personal referral link</label>
-    <input id="myLink" readonly>
-    <button class="goldbtn" onclick="copyReferral()">SHARE INVITATION</button>
+<button class="goldbtn">SUBMIT REQUEST</button>
 
-    <h3>REFERRAL REWARDS</h3>
-    <div class="notice">
-      Level 1: 15% — eligible direct referrals from completed,
-      verified retail product purchases.<br><br>
-      Level 2 and Level 3: No deposit-based commission.
-    </div>
-    <p class="muted">
-      Referral rewards are not guaranteed income. They must
-      be calculated from genuine completed retail sales,
-      with clear terms and proper records.
-    </p>
-  </section>
-
-  <!-- SUPPORT -->
-  <section id="support" class="card hidden">
-    <h3>CUSTOMER SERVICE</h3>
-    <p>Contact the Aurum Gold Shore support team.</p>
-    <a href="https://t.me/aurumgoldshore"
-       class="goldbtn" target="_blank" rel="noopener">
-       ✈ OFFICIAL TELEGRAM CHANNEL
-    </a>
-    <br><br>
-    <a href="https://t.me/aurumgoldshore"
-       class="darkbtn" target="_blank" rel="noopener">
-       ✈ CONTACT AGENT
-    </a>
-  </section>
-
-  <!-- HISTORY -->
-  <section id="history" class="card hidden">
-    <h3>ACCOUNT RECORDS</h3>
-    <div id="historyList">No records available.</div>
-  </section>
-
-  <section class="card">
-    <h3>MY ACCOUNT</h3>
-    <p>Profile and account information</p>
-    <button class="darkbtn" onclick="tab('history')">TRANSACTION RECORDS</button>
-    <button class="darkbtn" onclick="logout()">SIGN OUT</button>
-  </section>
+</form>
 
 </section>
 
-<!-- ADMIN PANEL -->
+<!-- REFERRALS -->
+<section id="referral" class="card hidden">
+
+<h3>MY TEAM & INVITATIONS</h3>
+
+<div class="stat">
+  MY INVITATION CODE
+  <strong id="myCode">Loading...</strong>
+</div>
+
+<label>My referral link</label>
+<input id="myLink" readonly>
+
+<button class="goldbtn" onclick="copyReferral()">
+SHARE INVITATION LINK
+</button>
+
+<h3>REFERRAL INFORMATION</h3>
+
+<div class="notice">
+  Level 1: 15% eligible verified retail purchase reward.<br><br>
+  Level 2: 2% only where a separately disclosed,
+  lawful retail rewards programme supports it.<br><br>
+  Level 3: 1% only where a separately disclosed,
+  lawful retail rewards programme supports it.
+</div>
+
+<p class="muted">
+Rewards are subject to published terms and verified
+completed product sales. They are not guaranteed earnings.
+</p>
+
+</section>
+
+<!-- SUPPORT -->
+<section id="support" class="card hidden">
+
+<h3>CUSTOMER SUPPORT</h3>
+
+<p>Contact the Aurum Gold Shore support team.</p>
+
+<a href="https://t.me/aurumgoldshore"
+target="_blank" rel="noopener"
+class="goldbtn">
+✈ OFFICIAL TELEGRAM CHANNEL
+</a>
+
+<br><br>
+
+<a href="https://t.me/aurumgoldshore"
+target="_blank" rel="noopener"
+class="blackbtn">
+✈ CONTACT CUSTOMER AGENT
+</a>
+
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="card hidden">
+<h3>MY TRANSACTION HISTORY</h3>
+<div id="historyList">No transactions available.</div>
+</section>
+
+<!-- MY ACCOUNT -->
+<section class="card">
+<h3>MY ACCOUNT</h3>
+<button class="blackbtn" onclick="tab('referral')">MY TEAM</button>
+<button class="blackbtn" onclick="tab('history')">TRANSACTION HISTORY</button>
+<button class="blackbtn" onclick="logout()">SIGN OUT</button>
+</section>
+
+</section>
+
+<!-- ADMIN DASHBOARD -->
 <section id="admin" class="hidden">
 
-  <div class="card">
-    <h2>ADMIN DASHBOARD</h2>
-    <p>Administrator management centre</p>
-    <div class="notice">
-      This interface requires secure administrator
-      authentication from the connected backend.
-    </div>
-  </div>
+<div class="card">
+<h2>ADMIN DASHBOARD</h2>
+<p>Administrator management centre</p>
+<span class="badge">SECURE ADMIN ACCESS</span>
+</div>
 
-  <div class="grid">
-    <div class="stat">Registered customers<strong id="adminUsersCount">0</strong></div>
-    <div class="stat">Pending payments<strong id="adminPaymentCount">0</strong></div>
-    <div class="stat">Pending withdrawals<strong id="adminWithdrawCount">0</strong></div>
-    <div class="stat">Total verified sales<strong id="adminSales">K0</strong></div>
-  </div>
+<div class="grid">
+  <div class="stat">Customers<strong id="adminUsersCount">0</strong></div>
+  <div class="stat">Pending payments<strong id="adminPaymentCount">0</strong></div>
+  <div class="stat">Pending withdrawals<strong id="adminWithdrawCount">0</strong></div>
+  <div class="stat">Verified sales<strong id="adminSales">K0</strong></div>
+</div>
 
-  <div class="card">
-    <h3>CUSTOMER ACCOUNTS</h3>
-    <div id="adminUsers"></div>
-  </div>
+<div class="card">
+<h3>REGISTERED CUSTOMERS</h3>
+<div id="adminUsers"></div>
+</div>
 
-  <div class="card">
-    <h3>PAYMENT NOTIFICATIONS</h3>
-    <div id="adminPayments"></div>
-  </div>
+<div class="card">
+<h3>PAYMENT CONFIRMATIONS</h3>
+<div id="adminPayments"></div>
+</div>
 
-  <div class="card">
-    <h3>WITHDRAWAL REQUESTS</h3>
-    <div id="adminWithdrawals"></div>
-  </div>
+<div class="card">
+<h3>WITHDRAWAL APPROVALS</h3>
+<div id="adminWithdrawals"></div>
+</div>
 
-  <div class="card">
-    <h3>ANNOUNCEMENTS</h3>
-    <textarea id="announcementText" placeholder="Write announcement"></textarea>
-    <button class="goldbtn" onclick="publishAnnouncement()">PUBLISH</button>
-  </div>
+<div class="card">
+<h3>ANNOUNCEMENTS</h3>
+<textarea id="announcementText"
+placeholder="Write your announcement"></textarea>
+<button class="goldbtn" onclick="publishAnnouncement()">
+PUBLISH ANNOUNCEMENT
+</button>
+</div>
 
-  <button class="darkbtn" onclick="logout()">LOGOUT</button>
+<button class="blackbtn" onclick="logout()">LOGOUT</button>
+
 </section>
 
 </main>
 
-<!-- BOTTOM NAVIGATION -->
-<nav class="nav hidden" id="bottomNav">
-  <button onclick="tab('products')" class="active">
-    <span>⌂</span>Home
-  </button>
-  <button onclick="tab('products')">
-    <span>▦</span>Products
-  </button>
-  <button onclick="tab('support')">
-    <span>✉</span>Support
-  </button>
-  <button onclick="tab('wallet')">
-    <span>▣</span>Wallet
-  </button>
-  <button onclick="tab('history')">
-    <span>♙</span>Me
-  </button>
+<!-- NAVIGATION -->
+<nav id="bottomNav" class="nav hidden">
+<button onclick="tab('products')" class="active">
+<span>⌂</span>Home
+</button>
+<button onclick="tab('products')">
+<span>▦</span>Products
+</button>
+<button onclick="tab('support')">
+<span>✉</span>Support
+</button>
+<button onclick="tab('wallet')">
+<span>▣</span>Wallet
+</button>
+<button onclick="tab('history')">
+<span>♙</span>Me
+</button>
 </nav>
 
+<!-- WELCOME POPUP -->
 <div id="welcomeModal" class="modal hidden">
-  <div class="modalbox">
-    <h2>WELCOME TO AURUM!</h2>
-    <p>Your account dashboard is ready.</p>
-    <p class="muted">Please review the platform announcements and transaction policies.</p>
-    <button class="goldbtn" onclick="closeWelcome()">CONTINUE</button>
-  </div>
+<div class="modalbox">
+<h2>WELCOME TO AURUM GOLD SHORE</h2>
+<p>Your account dashboard is ready.</p>
+<p class="muted">
+Please check announcements and transaction records.
+</p>
+<button class="goldbtn" onclick="closeWelcome()">
+CONTINUE
+</button>
+</div>
 </div>
 
 <footer>
-  <b>AURUM GOLD SHORE</b>
-  <p>Customer Service • Shopping • Account Management</p>
-  <small>© 2026 Aurum Gold Shore</small>
+<b>AURUM GOLD SHORE</b>
+<p>DISCOVER • EXPLORE • SHOP</p>
+<p>Customer Support: @aurumgoldshore</p>
+© 2026 Aurum Gold Shore
 </footer>
 
 <script>
+
 /*
-  LIVE BACKEND REQUIRED
+SECURE BACKEND REQUIRED.
 
-  Configure a secure backend for:
-  /api/register
-  /api/login
-  /api/logout
-  /api/account
-  /api/products
-  /api/payments
-  /api/withdrawals
-  /api/referrals
-  /api/history
-  /api/admin/overview
-  /api/admin/approve-payment
-  /api/admin/approve-withdrawal
-  /api/admin/reject-withdrawal
-  /api/admin/adjust-balance
-  /api/admin/announcement
+The frontend must connect to a real backend for:
+Registration, login, account balances, product purchases,
+payment screenshots, withdrawals, referral records,
+administrator access and transaction history.
 
-  Do not store administrator passwords or real financial
-  balances in this browser file.
+Administrator credentials must never be placed in this file.
 */
 
 const API="/api";
@@ -568,14 +693,12 @@ const productImages=[
 "IMG_7426855f-8bd0-487d-8761-7b3659d73ab0.jpg"
 ];
 
-let currentRole=null;
-let currentAccount=null;
-
 function show(id){
 document.querySelectorAll("main > section").forEach(
-s=>s.classList.add("hidden"));
+s=>s.classList.add("hidden")
+);
 document.getElementById(id).classList.remove("hidden");
-document.getElementById("bottomNav").classList.add("hidden");
+bottomNav.classList.add("hidden");
 }
 
 function tab(id){
@@ -585,9 +708,15 @@ function tab(id){
 ].forEach(x=>document.getElementById(x).classList.add("hidden"));
 
 document.getElementById(id).classList.remove("hidden");
-document.getElementById("bottomNav").classList.remove("hidden");
+bottomNav.classList.remove("hidden");
+}
 
-document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+function pngPhone(id){
+let value=document.getElementById(id).value.replace(/\D/g,"");
+if(!/^\d{8}$/.test(value)){
+throw Error("Enter your 8-digit PNG mobile number after +675.");
+}
+return "675"+value;
 }
 
 async function request(path,data=null,method="POST"){
@@ -596,15 +725,20 @@ method,
 credentials:"same-origin",
 headers:{}
 };
+
 if(data instanceof FormData){
 options.body=data;
 }else if(data){
 options.headers["Content-Type"]="application/json";
 options.body=JSON.stringify(data);
 }
+
 let response=await fetch(API+path,options);
 let result=await response.json();
-if(!response.ok)throw Error(result.message||"Request failed");
+
+if(!response.ok){
+throw Error(result.message||"Request failed");
+}
 return result;
 }
 
@@ -612,65 +746,83 @@ function errorMessage(e){
 alert(e.message||"Unable to complete request.");
 }
 
-document.getElementById("registerForm").onsubmit=async e=>{
+/* REGISTRATION */
+
+registerForm.onsubmit=async e=>{
 e.preventDefault();
+
 try{
+let phone=pngPhone("regPhone");
+
 let result=await request("/register",{
-name:regName.value,
-phone:regPhone.value,
-email:regEmail.value,
+phone,
 password:regPassword.value,
 referral:regReferral.value
 });
+
 alert(result.message||"Registration submitted.");
 show("login");
+
 }catch(e){errorMessage(e);}
 };
 
-document.getElementById("loginForm").onsubmit=async e=>{
+/* LOGIN */
+
+loginForm.onsubmit=async e=>{
 e.preventDefault();
+
 try{
+let phone=pngPhone("loginPhone");
+
 let result=await request("/login",{
-phone:loginPhone.value,
+phone,
 password:loginPassword.value
 });
 
-currentRole=result.role;
 if(result.role==="admin"){
 show("admin");
-document.getElementById("bottomNav").classList.add("hidden");
+bottomNav.classList.add("hidden");
 await loadAdmin();
 }else{
 show("dashboard");
-document.getElementById("bottomNav").classList.remove("hidden");
 await loadAccount();
-document.getElementById("welcomeModal").classList.remove("hidden");
+welcomeModal.classList.remove("hidden");
 tab("products");
 }
+
 }catch(e){errorMessage(e);}
 };
 
+/* ACCOUNT */
+
 async function loadAccount(){
+
 let a=await request("/account",null,"GET");
-currentAccount=a;
+
 customerName.textContent=a.name;
 walletBalance.textContent="PGK "+Number(a.balance).toFixed(2);
 walletBalance2.textContent="PGK "+Number(a.balance).toFixed(2);
-cumulative.textContent="Verified transaction total: PGK "+
+
+cumulative.textContent=
+"Verified transaction total: PGK "+
 Number(a.cumulative||0).toFixed(2);
+
 teamCount.textContent=a.referralCount||0;
 purchaseCount.textContent=a.purchaseCount||0;
+
 myCode.textContent=a.referralCode||"Not assigned";
 myLink.value=a.referralLink||"";
+
 historyList.replaceChildren();
 
 (a.history||[]).forEach(item=>{
-let p=document.createElement("div");
-p.className="record";
-p.textContent=item.description+" — "+item.status;
-historyList.appendChild(p);
+let div=document.createElement("div");
+div.className="record";
+div.textContent=item.description+" — "+item.status;
+historyList.appendChild(div);
 });
 
+walletRecords.textContent="Your account records are available above.";
 publicNews.textContent=(a.announcements||[]).join(" | ")||
 "No new announcements.";
 }
@@ -679,7 +831,10 @@ function closeWelcome(){
 welcomeModal.classList.add("hidden");
 }
 
+/* PRODUCTS */
+
 productImages.forEach((src,i)=>{
+
 let card=document.createElement("div");
 card.className="product";
 
@@ -687,47 +842,61 @@ let img=document.createElement("img");
 img.src=src;
 img.alt="Aurum product "+(i+1);
 
-let h=document.createElement("h4");
-h.textContent="Product "+(i+1);
+let title=document.createElement("h4");
+title.textContent="Product "+(i+1);
 
 let price=document.createElement("p");
 price.className="muted";
-price.textContent="Contact for confirmed price";
+price.textContent="Price subject to product listing";
 
 let btn=document.createElement("button");
 btn.className="goldbtn";
 btn.textContent="VIEW PRODUCT";
-btn.onclick=()=>alert("Product details and confirmed prices will be loaded from the product database.");
 
-card.append(img,h,price,btn);
+btn.onclick=()=>{
+alert("Product details and confirmed prices will be provided by the product catalogue.");
+};
+
+card.append(img,title,price,btn);
 productGrid.appendChild(card);
+
 });
 
-document.getElementById("paymentForm").onsubmit=async e=>{
+/* PAYMENT */
+
+paymentForm.onsubmit=async e=>{
 e.preventDefault();
+
 try{
 let form=new FormData();
 form.append("amount",paymentAmount.value);
 form.append("reference",paymentReference.value);
 form.append("proof",paymentImage.files[0]);
+
 await request("/payments",form);
-alert("Payment submitted for administrator verification.");
+
+alert("Payment confirmation submitted for verification.");
 e.target.reset();
+
 }catch(e){errorMessage(e);}
 };
 
-document.getElementById("withdrawForm").onsubmit=async e=>{
+/* WITHDRAWAL */
+
+withdrawForm.onsubmit=async e=>{
 e.preventDefault();
 
-const time=new Intl.DateTimeFormat("en-GB",{
+try{
+
+let time=new Intl.DateTimeFormat("en-GB",{
 timeZone:"Pacific/Port_Moresby",
 hour:"2-digit",
 minute:"2-digit",
 hour12:false
 }).format(new Date());
 
-const [h,m]=time.split(":").map(Number);
-const minutes=h*60+m;
+let [h,m]=time.split(":").map(Number);
+let minutes=h*60+m;
 
 if(minutes<630||minutes>990){
 alert("Withdrawal requests are accepted between 10:30 AM and 4:30 PM PNG time.");
@@ -735,33 +904,40 @@ return;
 }
 
 let amount=Number(withdrawAmount.value);
+
 if(amount<40){
 alert("Minimum withdrawal is K40.");
 return;
 }
 
-try{
 await request("/withdrawals",{
 amount,
 accountName:withdrawName.value,
 accountNumber:withdrawAccount.value
 });
-alert("Your withdrawal is now awaiting administrator approval.");
+
+alert("Withdrawal request submitted. Awaiting administrator approval.");
 e.target.reset();
 await loadAccount();
+
 }catch(e){errorMessage(e);}
 };
+
+/* REFERRAL */
 
 async function copyReferral(){
 try{
 await navigator.clipboard.writeText(myLink.value);
 alert("Referral link copied.");
 }catch(e){
-alert("Please copy your referral link manually.");
+alert("Copy your referral link manually.");
 }
 }
 
+/* ADMIN */
+
 async function loadAdmin(){
+
 let data=await request("/admin/overview",null,"GET");
 
 adminUsersCount.textContent=data.userCount;
@@ -769,12 +945,14 @@ adminPaymentCount.textContent=data.pendingPayments;
 adminWithdrawCount.textContent=data.pendingWithdrawals;
 adminSales.textContent="K"+data.sales;
 
-renderAdminRecords("adminUsers",data.users);
-renderAdminRecords("adminPayments",data.payments);
-renderAdminRecords("adminWithdrawals",data.withdrawals);
+renderRecords("adminUsers",data.users);
+renderRecords("adminPayments",data.payments);
+renderRecords("adminWithdrawals",data.withdrawals);
+
 }
 
-function renderAdminRecords(id,items){
+function renderRecords(id,items){
+
 let el=document.getElementById(id);
 el.replaceChildren();
 
@@ -789,30 +967,41 @@ div.className="record";
 div.textContent=JSON.stringify(item);
 el.appendChild(div);
 });
+
 }
 
 async function publishAnnouncement(){
+
 let text=announcementText.value.trim();
 if(!text)return;
+
 try{
 await request("/admin/announcement",{text});
 alert("Announcement published.");
 announcementText.value="";
 }catch(e){errorMessage(e);}
+
 }
 
+/* LOGOUT */
+
 async function logout(){
-try{await request("/logout",{});}catch(e){}
-currentRole=null;
-currentAccount=null;
+try{
+await request("/logout",{});
+}catch(e){}
+
 show("home");
 }
 
-const referral=new URLSearchParams(location.search).get("ref");
+/* REFERRAL LINK */
+
+let referral=new URLSearchParams(location.search).get("ref");
+
 if(referral){
 regReferral.value=referral;
 show("register");
 }
+
 </script>
 
 </body>
