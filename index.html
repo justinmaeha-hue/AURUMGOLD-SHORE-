@@ -1,160 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#11100d">
-  <meta name="description" content="Aurum Gold Shore — discover elegant gold jewellery.">
-  <title>Aurum Gold Shore | Gold Jewellery</title>
-  <style>
-    :root{
-      --bg:#100f0c;--panel:#191711;--panel2:#211d14;--gold:#d9b45b;
-      --gold2:#f4df9b;--text:#f7f2e7;--muted:#b9b09d;--line:rgba(217,180,91,.25);
-      --shadow:0 18px 55px rgba(0,0,0,.38)
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 5%;border-bottom:1px solid var(--line);background:#0c0b09;position:sticky;top:0;z-index:10}
-    .brand-small{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1.5px;color:var(--gold2)}
-    .brand-small img{width:42px;height:42px;object-fit:contain;border-radius:50%}
-    nav{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--muted)}
-    nav a:hover{color:var(--gold2)}
-    .pill{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);border-radius:999px;padding:10px 16px;color:var(--gold2);font-weight:700}
-    .hero{padding:48px 5% 54px;text-align:center;background:radial-gradient(ellipse at center top,rgba(217,180,91,.14),transparent 58%),linear-gradient(180deg,#17140e,#100f0c)}
-    .hero-logo{width:min(82vw,570px);height:320px;object-fit:contain;display:block;margin:0 auto 18px;filter:drop-shadow(0 15px 28px rgba(217,180,91,.16))}
-    .eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:12px;font-weight:700}
-    h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(32px,6vw,58px);line-height:1.08;margin:12px 0;color:var(--gold2)}
-    .hero p{max-width:650px;margin:14px auto 24px;color:var(--muted);line-height:1.7;font-size:16px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:linear-gradient(135deg,#f1d78c,#bd9137);color:#17130b;padding:13px 21px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(217,180,91,.18)}
-    .btn:hover{filter:brightness(1.08)}
-    .btn.secondary{background:transparent;color:var(--gold2);border:1px solid var(--gold);box-shadow:none}
-    .section{padding:58px 5%;max-width:1250px;margin:auto}
-    .section-head{text-align:center;margin-bottom:30px}
-    .section-head h2{font:500 clamp(27px,4vw,39px) Georgia,serif;color:var(--gold2);margin:8px 0}
-    .section-head p{color:var(--muted);line-height:1.6;margin:0}
-    .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-    .product{background:linear-gradient(160deg,#211d14,#17150f);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-    .product-image{height:245px;background:#f5f1e8;display:flex;align-items:center;justify-content:center;padding:12px}
-    .product-image img{width:100%;height:100%;object-fit:contain}
-    .product-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
-    .product h3{font:500 22px Georgia,serif;color:var(--gold2);margin:0}
-    .product p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;flex:1}
-    .price{font-weight:800;color:var(--gold);font-size:15px}
-    .product .btn{width:100%;margin-top:5px}
-    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .info{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center}
-    .info .symbol{font-size:27px;color:var(--gold)}
-    .info h3{color:var(--gold2);font:500 20px Georgia,serif;margin:10px 0}
-    .info p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
-    .notice{max-width:900px;margin:0 auto;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:20px;color:var(--muted);line-height:1.65}
-    .notice strong{color:var(--gold2)}
-    footer{border-top:1px solid var(--line);padding:28px 5%;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
-    .footer-brand{color:var(--gold2);font-weight:800;letter-spacing:2px}
-    .telegram{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#229ed9;color:white;box-shadow:0 8px 25px #0008;z-index:20}
-    .telegram svg{width:29px;height:29px;fill:currentColor}
-    .cart-bar{position:fixed;left:14px;bottom:18px;background:#211d14;border:1px solid var(--gold);border-radius:999px;padding:11px 16px;color:var(--gold2);font-weight:700;z-index:20;box-shadow:var(--shadow)}
-    @media(max-width:850px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.info-grid{grid-template-columns:1fr}.hero-logo{height:260px}}
-    @media(max-width:560px){
-      .topbar{padding:10px 4%}.brand-small{font-size:12px}.brand-small img{width:34px;height:34px}
-      nav{gap:12px;font-size:12px}nav a:nth-child(2){display:none}
-      .hero{padding:30px 5% 42px}.hero-logo{height:220px;width:92vw}
-      .products{grid-template-columns:1fr;gap:17px}.product-image{height:270px}
-      .section{padding:42px 5%}.cart-bar{bottom:15px;left:12px;font-size:13px}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Aurum Gold Shore jewellery collection.">
+<title>Welcome to Aurum Gold Shore</title>
+<style>
+:root{--gold:#d8b45a;--light:#f4df9b;--bg:#090909;--panel:#171717;--muted:#b8b1a2;--line:rgba(216,180,90,.3)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#f8f4e9;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit}
+.hidden{display:none!important}
+#welcome{min-height:100svh;display:grid;place-items:center;text-align:center;padding:28px 18px;background:radial-gradient(ellipse at center,#302613 0%,#15110a 48%,#090909 82%)}
+.welcome-inner{width:min(900px,100%)}
+.logo{display:block;width:min(820px,100%);max-height:420px;object-fit:contain;margin:0 auto 20px;filter:drop-shadow(0 12px 28px rgba(216,180,90,.2))}
+.welcome-title{font:700 clamp(2rem,7vw,4.2rem)/1.12 Georgia,serif;color:var(--light);margin:10px 0 24px}
+.btn{display:inline-block;border:0;border-radius:30px;padding:13px 25px;background:linear-gradient(135deg,var(--light),var(--gold));color:#171208;font-weight:800;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+header{position:sticky;top:0;z-index:5;background:rgba(9,9,9,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(9px)}
+.nav{max-width:1150px;margin:auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:2px;color:var(--light);text-decoration:none}
+.links{display:flex;gap:16px;flex-wrap:wrap}
+.links a{text-decoration:none;color:#e8dfca;font-size:.92rem}
+.hero{text-align:center;padding:55px 20px 35px;background:radial-gradient(ellipse at top,#241d0e,#090909 70%)}
+.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:.78rem}
+h1,h2,h3{font-family:Georgia,serif}
+h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--light);margin:8px 0}
+.hero p{max-width:680px;margin:0 auto 18px;color:#d4cbb8}
+.section{max-width:1150px;margin:auto;padding:55px 20px}
+.head{text-align:center;margin-bottom:28px}
+.head h2{color:var(--light);font-size:clamp(1.8rem,4vw,2.5rem);margin:5px 0}
+.head p,.muted{color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.product{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#1b1b1b,#101010)}
+.product img{display:block;width:100%;height:255px;object-fit:cover;background:#211b10}
+.product-info{padding:16px}
+.product h3{color:var(--light);margin:0 0 6px;font-size:1.2rem}
+.product p{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+.price{color:var(--gold);font-weight:bold;margin-bottom:13px}
+.product .btn{width:100%;text-align:center;padding:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.info{padding:20px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.info h3{color:var(--light);margin:0 0 8px}
+.info p{color:var(--muted);margin:0}
+.contact{text-align:center;background:#100e09;border-top:1px solid var(--line)}
+footer{text-align:center;color:#8f8879;border-top:1px solid var(--line);padding:22px 15px;font-size:.85rem}
+.telegram{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#229ed9;display:grid;place-items:center;z-index:8;box-shadow:0 8px 24px #0008}
+.telegram svg{width:29px;height:29px;fill:white}
+@media(max-width:600px){.logo{max-height:300px}.product img{height:225px}.nav{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand-small" href="#home">
-      <img src="file_00000000a34881fabf1a171b91cebef3.png" alt="Aurum Gold Shore logo">
-      <span>AURUM GOLD SHORE</span>
-    </a>
-    <nav aria-label="Main navigation">
-      <a href="#products">Products</a>
-      <a href="#about">About</a>
-      <a class="pill" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Contact</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <img class="hero-logo" src="file_00000000a34881fabf1a171b91cebef3.png" alt="Aurum Gold Shore">
-      <div class="eyebrow">Elegance • Quality • Timeless Style</div>
-      <h1>Discover the Beauty of Gold</h1>
-      <p>Explore our jewellery collection, from elegant bracelets to timeless pendants. Browse the collection and contact our team for current prices and availability.</p>
-      <a class="btn" href="#products">Explore Collection</a>
-    </section>
+<section id="welcome">
+  <div class="welcome-inner">
+    <img class="logo" src="file_00000000a34881fabf1a171b91cebef3.png" alt="Aurum Gold Shore logo">
+    <h1 class="welcome-title">Welcome to Aurum Gold Shore</h1>
+    <button class="btn" id="enterStore" type="button">Enter Store</button>
+  </div>
+</section>
 
-    <section class="section" id="products">
-      <div class="section-head">
-        <div class="eyebrow">Our collection</div>
-        <h2>Featured Jewellery</h2>
-        <p>Choose a piece you love and ask us about its price, details and availability.</p>
-      </div>
+<div id="store" class="hidden">
+<header>
+  <nav class="nav">
+    <a class="brand" href="#home">AURUM GOLD SHORE</a>
+    <div class="links">
+      <a href="#home">Home</a><a href="#collection">Collection</a><a href="#about">About</a><a href="#contact">Help</a>
+    </div>
+  </nav>
+</header>
 
-      <div class="products">
-        <article class="product">
-          <div class="product-image"><img src="il_fullxfull.7935549984_efpr.jpg" alt="Classic Gold Pendant" onerror="this.style.display='none'"></div>
-          <div class="product-body"><h3>Classic Gold Pendant</h3><p>A timeless pendant style for everyday elegance and special occasions.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
-        </article>
-        <article class="product">
-          <div class="product-image"><img src="IMG_db9efd95-391b-45d6-9f37-666089e7f9c4.jpg" alt="Elegant Bracelet" onerror="this.style.display='none'"></div>
-          <div class="product-body"><h3>Elegant Bracelet</h3><p>A graceful bracelet to complement your personal style.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
-        </article>
-        <article class="product">
-          <div class="product-image"><img src="IMG_550e17ca-4268-4e6d-8869-d22ebfbc4be0.jpg" alt="Golden Necklace" onerror="this.style.display='none'"></div>
-          <div class="product-body"><h3>Golden Necklace</h3><p>A refined necklace design that adds a classic finishing touch.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
-        </article>
-        <article class="product">
-          <div class="product-image"><img src="IMG_2e18c787-2563-471e-b1ab-976bb516e3cc.jpg" alt="Golden Jewellery Set" onerror="this.style.display='none'"></div>
-          <div class="product-body"><h3>Golden Jewellery Set</h3><p>A coordinated jewellery set for a polished, matching look.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
-        </article>
-        <article class="product">
-          <div class="product-image"><img src="IMG_0bd36ffb-23a3-40a2-b064-bcaa8f0bcaef.jpg" alt="Golden Ring" onerror="this.style.display='none'"></div>
-          <div class="product-body"><h3>Golden Ring</h3><p>A simple and elegant ring to mark a special moment or complete an outfit.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
-        </article>
-        <article class="product">
-          <div class="product-image"><img src="71LVvNF4fmL.AC_UY1100.jpg" alt="Golden Earrings" onerror="this.style.display='none'"></div>
-          <div class="product-body"><h3>Golden Earrings</h3><p>Beautiful earrings selected to bring a touch of gold to your look.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
-        </article>
-        <article class="product">
-          <div class="product-image"><img src="IMG_7426855f-8bd0-487d-8761-7b3659d73ab0.jpg" alt="Luxury Gold Anklet" onerror="this.style.display='none'"></div>
-          <div class="product-body"><h3>Luxury Gold Anklet</h3><p>A delicate anklet style for a distinctive finishing detail.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
-        </article>
-      </div>
-    </section>
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">Discover the collection</div>
+  <h1>Elegance in Every Detail</h1>
+  <p>Explore our jewellery collection. Contact us to confirm product details, current prices, availability and delivery arrangements before placing an order.</p>
+  <a class="btn" href="#collection">Browse Collection</a>
+</section>
 
-    <section class="section" id="about">
-      <div class="section-head">
-        <div class="eyebrow">Aurum Gold Shore</div>
-        <h2>A Clear and Simple Shopping Experience</h2>
-        <p>Contact our team before paying so you can confirm the product and the total cost.</p>
-      </div>
-      <div class="info-grid">
-        <div class="info"><div class="symbol">✧</div><h3>Explore</h3><p>Browse the jewellery collection and choose the item you are interested in.</p></div>
-        <div class="info"><div class="symbol">◇</div><h3>Confirm</h3><p>Ask for the current price, product details, availability and delivery arrangements.</p></div>
-        <div class="info"><div class="symbol">♧</div><h3>Get Support</h3><p>Contact the support team through our Telegram channel for assistance.</p></div>
-      </div>
-    </section>
+<section class="section" id="collection">
+  <div class="head"><div class="eyebrow">Aurum Gold Shore</div><h2>Our Jewellery Collection</h2><p>Choose a product to ask about price and availability.</p></div>
+  <div class="products">
+    <article class="product"><img src="il_fullxfull.7935549984_efpr.jpg" alt="Classic Gold Pendant" loading="lazy"><div class="product-info"><h3>Classic Gold Pendant</h3><p>A timeless pendant design for your collection.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div></article>
+    <article class="product"><img src="IMG_db9efd95-391b-45d6-9f37-666089e7f9c4.jpg" alt="Elegant Bracelet" loading="lazy"><div class="product-info"><h3>Elegant Bracelet</h3><p>A refined bracelet style for everyday or special occasions.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div></article>
+    <article class="product"><img src="IMG_550e17ca-4268-4e6d-8869-d22ebfbc4be0.jpg" alt="Golden Necklace" loading="lazy"><div class="product-info"><h3>Golden Necklace</h3><p>A necklace design with a classic gold-inspired look.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div></article>
+    <article class="product"><img src="IMG_2e18c787-2563-471e-b1ab-976bb516e3cc.jpg" alt="Golden Jewellery Set" loading="lazy"><div class="product-info"><h3>Golden Jewellery Set</h3><p>A coordinated set to complete your look.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div></article>
+    <article class="product"><img src="IMG_0bd36ffb-23a3-40a2-b064-bcaa8f0bcaef.jpg" alt="Golden Ring" loading="lazy"><div class="product-info"><h3>Golden Ring</h3><p>A simple, elegant ring style.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div></article>
+    <article class="product"><img src="71LVvNF4fmL.AC_UY1100.jpg" alt="Golden Earrings" loading="lazy"><div class="product-info"><h3>Golden Earrings</h3><p>A polished accessory for a special finishing touch.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div></article>
+    <article class="product"><img src="IMG_7426855f-8bd0-487d-8761-7b3659d73ab0.jpg" alt="Luxury Gold Anklet" loading="lazy"><div class="product-info"><h3>Luxury Gold Anklet</h3><p>A graceful jewellery piece for your collection.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div></article>
+  </div>
+</section>
 
-    <section class="section">
-      <div class="notice"><strong>Shopping and payment notice:</strong> Prices, stock, product materials and delivery arrangements must be confirmed with the seller before payment. Keep your payment receipt. Never share your banking PIN, password or one-time verification code. This GitHub Pages website is a product catalogue only; it does not create customer accounts, hold money, process payments, or maintain live order balances.</div>
-    </section>
-  </main>
+<section class="section" id="about">
+  <div class="head"><div class="eyebrow">Shop with clarity</div><h2>About Our Store</h2></div>
+  <div class="cards">
+    <div class="info"><h3>Product Enquiries</h3><p>Ask us to confirm product specifications, price and availability before ordering.</p></div>
+    <div class="info"><h3>Payment Safety</h3><p>Confirm the order and verify payment instructions directly with the store before sending money. Keep your payment receipt.</p></div>
+    <div class="info"><h3>Customer Assistance</h3><p>Use our Telegram contact for questions about products and orders.</p></div>
+  </div>
+</section>
 
-  <footer>
-    <div class="footer-brand">AURUM GOLD SHORE</div>
-    <div>Elegance • Quality • Timeless Style</div>
-    <div>Customer support: <a href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Telegram @aurumgoldshore</a></div>
-    <div>© <span id="year"></span> Aurum Gold Shore. All rights reserved.</div>
-  </footer>
+<section class="section contact" id="contact">
+  <div class="head"><div class="eyebrow">Customer help centre</div><h2>How can we help?</h2><p>Contact our Telegram account for product and order enquiries.</p></div>
+  <a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Contact us on Telegram</a>
+</section>
+</main>
+<footer>© <span id="year"></span> Aurum Gold Shore. Prices and availability are confirmed directly with the store.</footer>
+<a class="telegram" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener" aria-label="Telegram help centre">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.2 18.6 19c-.24 1.05-.86 1.3-1.75.81l-4.84-3.57-2.34 2.25c-.26.26-.48.48-.98.48l.35-4.92 8.96-8.1c.39-.35-.08-.55-.6-.2L6.33 12.9l-4.77-1.49c-1.04-.33-1.06-1.04.22-1.54L20.45 2.7c.87-.32 1.63.21 1.35 1.5Z"/></svg>
+</a>
+</div>
 
-  <a class="telegram" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener" aria-label="Open Aurum Gold Shore Telegram support">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 4.3 18.6 19c-.2 1-1 1.2-1.8.7l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L6 12.2 1.1 10.7c-1.1-.3-1.1-1.1.2-1.6L20.4 1.7c.9-.3 1.7.2 1.3 2.6Z"/></svg>
-  </a>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+document.getElementById('enterStore').addEventListener('click', function () {
+  document.getElementById('welcome').classList.add('hidden');
+  document.getElementById('store').classList.remove('hidden');
+  window.scrollTo(0, 0);
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
