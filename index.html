@@ -3,57 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="Aurum Gold Shore jewellery collection.">
-<title>Welcome to Aurum Gold Shore</title>
+<meta name="theme-color" content="#eaf5ff">
+<meta name="description" content="Aurum Gold Shore jewellery collection and customer enquiries.">
+<title>Aurum Gold Shore</title>
 <style>
-:root{--gold:#d8b45a;--light:#f4df9b;--bg:#090909;--panel:#171717;--muted:#b8b1a2;--line:rgba(216,180,90,.3)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:#f8f4e9;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-a{color:inherit}
-.hidden{display:none!important}
-#welcome{min-height:100svh;display:grid;place-items:center;text-align:center;padding:28px 18px;background:radial-gradient(ellipse at center,#302613 0%,#15110a 48%,#090909 82%)}
-.welcome-inner{width:min(900px,100%)}
-.logo{display:block;width:min(820px,100%);max-height:420px;object-fit:contain;margin:0 auto 20px;filter:drop-shadow(0 12px 28px rgba(216,180,90,.2))}
-.welcome-title{font:700 clamp(2rem,7vw,4.2rem)/1.12 Georgia,serif;color:var(--light);margin:10px 0 24px}
-.btn{display:inline-block;border:0;border-radius:30px;padding:13px 25px;background:linear-gradient(135deg,var(--light),var(--gold));color:#171208;font-weight:800;text-decoration:none;cursor:pointer}
-.btn:hover{filter:brightness(1.08)}
-header{position:sticky;top:0;z-index:5;background:rgba(9,9,9,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(9px)}
+:root{--blue:#dceeff;--blue2:#b9dcfa;--deep:#164b78;--gold:#c59a35;--ink:#183247;--muted:#607789;--white:#fff;--line:#d5e6f3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7fbff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+.hidden{display:none!important}a{color:inherit}.btn{display:inline-block;border:0;border-radius:28px;padding:12px 22px;background:linear-gradient(135deg,#e6c66f,#c59a35);color:#241b08;font-weight:800;text-decoration:none;cursor:pointer}
+.btn.secondary{background:#e6f2fc;color:var(--deep);border:1px solid var(--blue2)}
+#welcome{min-height:100svh;display:grid;place-items:center;text-align:center;padding:28px 18px;background:radial-gradient(ellipse at center,#fff 0%,#eaf5ff 58%,#dceeff 100%)}
+.welcome-inner{width:min(900px,100%)}.logo{display:block;width:min(820px,100%);max-height:420px;object-fit:contain;margin:0 auto 18px}
+.welcome-title{font:700 clamp(2rem,7vw,4.2rem)/1.12 Georgia,serif;color:var(--deep);margin:10px 0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(9px)}
 .nav{max-width:1150px;margin:auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.brand{font-weight:800;letter-spacing:2px;color:var(--light);text-decoration:none}
-.links{display:flex;gap:16px;flex-wrap:wrap}
-.links a{text-decoration:none;color:#e8dfca;font-size:.92rem}
-.hero{text-align:center;padding:55px 20px 35px;background:radial-gradient(ellipse at top,#241d0e,#090909 70%)}
+.brand{font-weight:900;letter-spacing:1.5px;color:var(--deep);text-decoration:none}.links{display:flex;gap:16px;flex-wrap:wrap}.links a{text-decoration:none;color:#31536d;font-size:.92rem}
+.hero{text-align:center;padding:55px 20px 38px;background:linear-gradient(135deg,#eaf5ff,#fff 55%,#dceeff)}
 .eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:.78rem}
-h1,h2,h3{font-family:Georgia,serif}
-h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--light);margin:8px 0}
-.hero p{max-width:680px;margin:0 auto 18px;color:#d4cbb8}
-.section{max-width:1150px;margin:auto;padding:55px 20px}
-.head{text-align:center;margin-bottom:28px}
-.head h2{color:var(--light);font-size:clamp(1.8rem,4vw,2.5rem);margin:5px 0}
-.head p,.muted{color:var(--muted)}
+h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--deep);margin:8px 0}
+.hero p{max-width:680px;margin:0 auto 18px;color:#526d82}
+.section{max-width:1150px;margin:auto;padding:52px 20px}.head{text-align:center;margin-bottom:28px}
+.head h2{color:var(--deep);font-size:clamp(1.8rem,4vw,2.5rem);margin:5px 0}.head p,.muted{color:var(--muted)}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.product{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#1b1b1b,#101010)}
-.product img{display:block;width:100%;height:255px;object-fit:cover;background:#211b10}
-.product-info{padding:16px}
-.product h3{color:var(--light);margin:0 0 6px;font-size:1.2rem}
-.product p{color:var(--muted);font-size:.92rem;margin:0 0 12px}
-.price{color:var(--gold);font-weight:bold;margin-bottom:13px}
+.product{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 8px 25px rgba(35,87,125,.07)}
+.product img{display:block;width:100%;height:255px;object-fit:cover;background:#edf5fb}
+.product-info{padding:16px}.product h3{color:var(--deep);margin:0 0 6px;font-size:1.2rem}
+.product p{color:var(--muted);font-size:.92rem;margin:0 0 12px}.price{color:#9b741d;font-weight:bold;margin-bottom:13px}
 .product .btn{width:100%;text-align:center;padding:10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.info{padding:20px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
-.info h3{color:var(--light);margin:0 0 8px}
-.info p{color:var(--muted);margin:0}
-.contact{text-align:center;background:#100e09;border-top:1px solid var(--line)}
-footer{text-align:center;color:#8f8879;border-top:1px solid var(--line);padding:22px 15px;font-size:.85rem}
-.telegram{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#229ed9;display:grid;place-items:center;z-index:8;box-shadow:0 8px 24px #0008}
+.info{padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff}.info h3{color:var(--deep);margin:0 0 8px}.info p{color:var(--muted);margin:0}
+.contact{text-align:center;background:#eaf5ff;border-top:1px solid var(--line)}
+footer{text-align:center;color:#698094;border-top:1px solid var(--line);padding:22px 15px;font-size:.85rem}
+.telegram{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#229ed9;display:grid;place-items:center;z-index:8;box-shadow:0 8px 24px #0002}
 .telegram svg{width:29px;height:29px;fill:white}
+.notice{max-width:850px;margin:0 auto 22px;padding:14px 16px;border:1px solid var(--blue2);border-radius:12px;background:#f1f8ff;color:#31536d;font-size:.92rem}
 @media(max-width:600px){.logo{max-height:300px}.product img{height:225px}.nav{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-
 <section id="welcome">
   <div class="welcome-inner">
     <img class="logo" src="file_00000000a34881fabf1a171b91cebef3.png" alt="Aurum Gold Shore logo">
@@ -61,25 +47,17 @@ footer{text-align:center;color:#8f8879;border-top:1px solid var(--line);padding:
     <button class="btn" id="enterStore" type="button">Enter Store</button>
   </div>
 </section>
-
 <div id="store" class="hidden">
-<header>
-  <nav class="nav">
-    <a class="brand" href="#home">AURUM GOLD SHORE</a>
-    <div class="links">
-      <a href="#home">Home</a><a href="#collection">Collection</a><a href="#about">About</a><a href="#contact">Help</a>
-    </div>
-  </nav>
-</header>
-
+<header><nav class="nav">
+  <a class="brand" href="#home">AURUM GOLD SHORE</a>
+  <div class="links"><a href="#home">Home</a><a href="#collection">Collection</a><a href="#about">About</a><a href="#contact">Help</a></div>
+</nav></header>
 <main>
 <section class="hero" id="home">
-  <div class="eyebrow">Discover the collection</div>
-  <h1>Elegance in Every Detail</h1>
-  <p>Explore our jewellery collection. Contact us to confirm product details, current prices, availability and delivery arrangements before placing an order.</p>
+  <div class="eyebrow">Discover the collection</div><h1>Elegance in Every Detail</h1>
+  <p>Explore our jewellery collection. Contact the store to confirm product details, prices, availability and delivery arrangements before placing an order.</p>
   <a class="btn" href="#collection">Browse Collection</a>
 </section>
-
 <section class="section" id="collection">
   <div class="head"><div class="eyebrow">Aurum Gold Shore</div><h2>Our Jewellery Collection</h2><p>Choose a product to ask about price and availability.</p></div>
   <div class="products">
@@ -92,16 +70,14 @@ footer{text-align:center;color:#8f8879;border-top:1px solid var(--line);padding:
     <article class="product"><img src="IMG_7426855f-8bd0-487d-8761-7b3659d73ab0.jpg" alt="Luxury Gold Anklet" loading="lazy"><div class="product-info"><h3>Luxury Gold Anklet</h3><p>A graceful jewellery piece for your collection.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div></article>
   </div>
 </section>
-
 <section class="section" id="about">
   <div class="head"><div class="eyebrow">Shop with clarity</div><h2>About Our Store</h2></div>
   <div class="cards">
     <div class="info"><h3>Product Enquiries</h3><p>Ask us to confirm product specifications, price and availability before ordering.</p></div>
-    <div class="info"><h3>Payment Safety</h3><p>Confirm the order and verify payment instructions directly with the store before sending money. Keep your payment receipt.</p></div>
+    <div class="info"><h3>Payment Safety</h3><p>Confirm the order and verify payment instructions directly with the store. Keep your payment receipt and never share your PIN or one-time password.</p></div>
     <div class="info"><h3>Customer Assistance</h3><p>Use our Telegram contact for questions about products and orders.</p></div>
   </div>
 </section>
-
 <section class="section contact" id="contact">
   <div class="head"><div class="eyebrow">Customer help centre</div><h2>How can we help?</h2><p>Contact our Telegram account for product and order enquiries.</p></div>
   <a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Contact us on Telegram</a>
@@ -112,14 +88,13 @@ footer{text-align:center;color:#8f8879;border-top:1px solid var(--line);padding:
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.2 18.6 19c-.24 1.05-.86 1.3-1.75.81l-4.84-3.57-2.34 2.25c-.26.26-.48.48-.98.48l.35-4.92 8.96-8.1c.39-.35-.08-.55-.6-.2L6.33 12.9l-4.77-1.49c-1.04-.33-1.06-1.04.22-1.54L20.45 2.7c.87-.32 1.63.21 1.35 1.5Z"/></svg>
 </a>
 </div>
-
 <script>
-document.getElementById('enterStore').addEventListener('click', function () {
-  document.getElementById('welcome').classList.add('hidden');
-  document.getElementById('store').classList.remove('hidden');
-  window.scrollTo(0, 0);
+document.getElementById('enterStore').addEventListener('click',function(){
+ document.getElementById('welcome').classList.add('hidden');
+ document.getElementById('store').classList.remove('hidden');
+ window.scrollTo(0,0);
 });
-document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
