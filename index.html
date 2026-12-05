@@ -1,1008 +1,160 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Aurum Gold Shore</title>
-
-<style>
-:root{
-  --gold:#d6a83d;
-  --gold-light:#f8e2a0;
-  --black:#171717;
-  --white:#fff;
-  --bg:#f8f7f4;
-  --border:#e9e3d5;
-  --muted:#777;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--black);
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-
-header{
-  background:white;
-  padding:12px 15px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  border-bottom:1px solid var(--border);
-}
-.header-logo{
-  width:100%;
-  max-width:390px;
-  height:110px;
-  object-fit:contain;
-}
-
-main{
-  max-width:850px;
-  margin:auto;
-  padding:14px;
-}
-.card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:17px;
-  margin-bottom:15px;
-}
-.hero{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:18px;
-  text-align:center;
-  padding:20px 13px 25px;
-}
-.hero-logo{
-  width:100%;
-  max-width:550px;
-  height:280px;
-  object-fit:contain;
-  display:block;
-  margin:auto;
-}
-.hero h1{
-  color:#9b701e;
-  font-size:25px;
-  margin:8px 0;
-}
-.hero p{
-  color:#666;
-  line-height:1.7;
-}
-h3{color:#8b681e}
-.goldbtn{
-  border:0;
-  background:linear-gradient(110deg,#f9df9c,#d2a33b);
-  color:#201a0d;
-  font-weight:bold;
-  padding:14px 20px;
-  border-radius:30px;
-  margin:5px 3px;
-}
-.blackbtn{
-  border:0;
-  background:#191919;
-  color:white;
-  padding:13px 20px;
-  border-radius:30px;
-  margin:5px 3px;
-}
-input,textarea{
-  display:block;
-  width:100%;
-  border:1px solid #dedbd3;
-  border-radius:10px;
-  padding:14px;
-  margin:8px 0 15px;
-  outline:none;
-  background:white;
-}
-input:focus,textarea:focus{
-  border-color:var(--gold);
-}
-label{
-  font-weight:bold;
-  font-size:13px;
-}
-.phone-wrap{
-  display:flex;
-  align-items:center;
-  border:1px solid #dedbd3;
-  border-radius:10px;
-  margin:8px 0 15px;
-  overflow:hidden;
-  background:white;
-}
-.phone-prefix{
-  padding:13px 10px;
-  background:#f5f1e7;
-  white-space:nowrap;
-  font-weight:bold;
-  color:#80601b;
-  border-right:1px solid var(--border);
-}
-.phone-wrap input{
-  border:0;
-  margin:0;
-  min-width:0;
-}
-.notice{
-  padding:14px;
-  border-radius:10px;
-  background:#fff8e8;
-  border-left:4px solid var(--gold);
-  line-height:1.6;
-  margin:12px 0;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.stat{
-  padding:15px;
-  background:#fff9eb;
-  border:1px solid #f0e4c6;
-  border-radius:12px;
-}
-.stat strong{
-  display:block;
-  color:#9a701e;
-  font-size:23px;
-  margin-top:8px;
-}
-.product{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:10px;
-  min-width:0;
-}
-.product img{
-  width:100%;
-  height:180px;
-  object-fit:contain;
-  background:#faf9f6;
-  border-radius:9px;
-}
-.product h4{margin:10px 0}
-.muted{color:var(--muted);font-size:13px}
-.record{
-  padding:13px 0;
-  border-bottom:1px solid #eee;
-  overflow-wrap:anywhere;
-}
-.badge{
-  display:inline-block;
-  background:#fff0c8;
-  color:#8b681e;
-  border-radius:20px;
-  padding:6px 11px;
-  font-size:11px;
-}
-.nav{
-  position:sticky;
-  bottom:0;
-  z-index:5;
-  background:white;
-  border-top:1px solid var(--border);
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  padding:7px 0;
-}
-.nav button{
-  border:0;
-  background:white;
-  color:#888;
-  font-size:11px;
-  padding:6px 1px;
-}
-.nav button.active{color:#b17c17}
-.nav span{
-  display:block;
-  font-size:22px;
-  margin-bottom:4px;
-}
-a{color:#9a701e}
-footer{
-  text-align:center;
-  padding:22px;
-  color:#777;
-  font-size:12px;
-}
-.modal{
-  position:fixed;
-  inset:0;
-  background:#0008;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  z-index:20;
-}
-.modalbox{
-  background:white;
-  border-radius:17px;
-  padding:24px;
-  max-width:390px;
-  width:100%;
-  text-align:center;
-}
-@media(max-width:450px){
-  .header-logo{height:100px}
-  .hero-logo{height:230px}
-  .product img{height:145px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100d">
+  <meta name="description" content="Aurum Gold Shore — discover elegant gold jewellery.">
+  <title>Aurum Gold Shore | Gold Jewellery</title>
+  <style>
+    :root{
+      --bg:#100f0c;--panel:#191711;--panel2:#211d14;--gold:#d9b45b;
+      --gold2:#f4df9b;--text:#f7f2e7;--muted:#b9b09d;--line:rgba(217,180,91,.25);
+      --shadow:0 18px 55px rgba(0,0,0,.38)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 5%;border-bottom:1px solid var(--line);background:#0c0b09;position:sticky;top:0;z-index:10}
+    .brand-small{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1.5px;color:var(--gold2)}
+    .brand-small img{width:42px;height:42px;object-fit:contain;border-radius:50%}
+    nav{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--muted)}
+    nav a:hover{color:var(--gold2)}
+    .pill{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);border-radius:999px;padding:10px 16px;color:var(--gold2);font-weight:700}
+    .hero{padding:48px 5% 54px;text-align:center;background:radial-gradient(ellipse at center top,rgba(217,180,91,.14),transparent 58%),linear-gradient(180deg,#17140e,#100f0c)}
+    .hero-logo{width:min(82vw,570px);height:320px;object-fit:contain;display:block;margin:0 auto 18px;filter:drop-shadow(0 15px 28px rgba(217,180,91,.16))}
+    .eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:12px;font-weight:700}
+    h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(32px,6vw,58px);line-height:1.08;margin:12px 0;color:var(--gold2)}
+    .hero p{max-width:650px;margin:14px auto 24px;color:var(--muted);line-height:1.7;font-size:16px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:linear-gradient(135deg,#f1d78c,#bd9137);color:#17130b;padding:13px 21px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(217,180,91,.18)}
+    .btn:hover{filter:brightness(1.08)}
+    .btn.secondary{background:transparent;color:var(--gold2);border:1px solid var(--gold);box-shadow:none}
+    .section{padding:58px 5%;max-width:1250px;margin:auto}
+    .section-head{text-align:center;margin-bottom:30px}
+    .section-head h2{font:500 clamp(27px,4vw,39px) Georgia,serif;color:var(--gold2);margin:8px 0}
+    .section-head p{color:var(--muted);line-height:1.6;margin:0}
+    .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .product{background:linear-gradient(160deg,#211d14,#17150f);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .product-image{height:245px;background:#f5f1e8;display:flex;align-items:center;justify-content:center;padding:12px}
+    .product-image img{width:100%;height:100%;object-fit:contain}
+    .product-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .product h3{font:500 22px Georgia,serif;color:var(--gold2);margin:0}
+    .product p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;flex:1}
+    .price{font-weight:800;color:var(--gold);font-size:15px}
+    .product .btn{width:100%;margin-top:5px}
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .info{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center}
+    .info .symbol{font-size:27px;color:var(--gold)}
+    .info h3{color:var(--gold2);font:500 20px Georgia,serif;margin:10px 0}
+    .info p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+    .notice{max-width:900px;margin:0 auto;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:20px;color:var(--muted);line-height:1.65}
+    .notice strong{color:var(--gold2)}
+    footer{border-top:1px solid var(--line);padding:28px 5%;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+    .footer-brand{color:var(--gold2);font-weight:800;letter-spacing:2px}
+    .telegram{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#229ed9;color:white;box-shadow:0 8px 25px #0008;z-index:20}
+    .telegram svg{width:29px;height:29px;fill:currentColor}
+    .cart-bar{position:fixed;left:14px;bottom:18px;background:#211d14;border:1px solid var(--gold);border-radius:999px;padding:11px 16px;color:var(--gold2);font-weight:700;z-index:20;box-shadow:var(--shadow)}
+    @media(max-width:850px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.info-grid{grid-template-columns:1fr}.hero-logo{height:260px}}
+    @media(max-width:560px){
+      .topbar{padding:10px 4%}.brand-small{font-size:12px}.brand-small img{width:34px;height:34px}
+      nav{gap:12px;font-size:12px}nav a:nth-child(2){display:none}
+      .hero{padding:30px 5% 42px}.hero-logo{height:220px;width:92vw}
+      .products{grid-template-columns:1fr;gap:17px}.product-image{height:270px}
+      .section{padding:42px 5%}.cart-bar{bottom:15px;left:12px;font-size:13px}
+    }
+  </style>
 </head>
-
 <body>
-
-<!-- HEADER -->
-<header>
-  <img class="header-logo"
-  src="file_00000000a34881fabf1a171b91cebef3.png"
-  alt="Aurum Gold Shore complete logo">
-</header>
-
-<main>
-
-<!-- HOMEPAGE -->
-<section id="home">
-
-<div class="hero">
-
-  <!-- LARGE COMPLETE LOGO -->
-  <img class="hero-logo"
-  src="file_00000000a34881fabf1a171b91cebef3.png"
-  alt="Aurum Gold Shore">
-
-  <h1>AURUM GOLD SHORE</h1>
-
-  <p>
-    Welcome to Aurum Gold Shore.
-    Discover our products, manage your account,
-    track transactions and connect with our support team.
-  </p>
-
-  <button class="goldbtn" onclick="show('register')">
-    CREATE ACCOUNT
-  </button>
-
-  <button class="blackbtn" onclick="show('login')">
-    LOGIN
-  </button>
-
-</div>
-
-<div class="card">
-  <h3>ABOUT AURUM GOLD SHORE</h3>
-  <p>
-    Aurum Gold Shore provides a customer platform for
-    product browsing, purchasing, account management,
-    payment verification and customer support.
-  </p>
-  <div class="notice">
-    <b>Customer protection</b><br>
-    Payments must be verified before funds are credited.
-    All account transactions are recorded.
-  </div>
-</div>
-
-<div class="card">
-  <h3>ANNOUNCEMENTS</h3>
-  <div id="publicNews">
-    Welcome to Aurum Gold Shore. Stay updated with our announcements.
-  </div>
-</div>
-
-</section>
-
-<!-- REGISTRATION -->
-<section id="register" class="card hidden">
-
-<h3>CREATE YOUR ACCOUNT</h3>
-
-<form id="registerForm">
-
-<label>Phone number</label>
-<div class="phone-wrap">
-  <div class="phone-prefix">🇵🇬 +675</div>
-  <input id="regPhone"
-  type="tel"
-  inputmode="numeric"
-  maxlength="8"
-  pattern="[0-9]{8}"
-  placeholder="Your PNG number"
-  required>
-</div>
-
-<label>Create password</label>
-<input id="regPassword"
-type="password"
-minlength="10"
-placeholder="Create your password"
-required>
-
-<label>Invitation referral code</label>
-<input id="regReferral"
-placeholder="Enter invitation code (optional)">
-
-<button class="goldbtn" type="submit">
-REGISTER NOW
-</button>
-
-</form>
-
-<p class="muted">
-Already have an account?
-<a href="#" onclick="show('login')">Login here</a>
-</p>
-
-</section>
-
-<!-- LOGIN -->
-<section id="login" class="card hidden">
-
-<h3>ACCOUNT LOGIN</h3>
-
-<form id="loginForm">
-
-<label>Phone number</label>
-<div class="phone-wrap">
-  <div class="phone-prefix">🇵🇬 +675</div>
-  <input id="loginPhone"
-  type="tel"
-  inputmode="numeric"
-  maxlength="8"
-  pattern="[0-9]{8}"
-  placeholder="Your PNG number"
-  required>
-</div>
-
-<label>Password</label>
-<input id="loginPassword"
-type="password"
-placeholder="Enter your password"
-required>
-
-<button class="goldbtn" type="submit">
-LOGIN
-</button>
-
-</form>
-
-<p class="muted">
-New customer?
-<a href="#" onclick="show('register')">Create account</a>
-</p>
-
-</section>
-
-<!-- CUSTOMER DASHBOARD -->
-<section id="dashboard" class="hidden">
-
-<div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <div>
-      <small class="muted">WELCOME</small>
-      <h2 id="customerName">Customer</h2>
-    </div>
-    <span class="badge">MEMBER</span>
-  </div>
-</div>
-
-<!-- WALLET -->
-<div class="card">
-  <small>ACCOUNT BALANCE</small>
-  <h1 id="walletBalance">PGK 0.00</h1>
-  <p class="muted" id="cumulative">
-    Verified transaction total: PGK 0.00
-  </p>
-
-  <button class="goldbtn" onclick="tab('withdraw')">
-    WITHDRAW
-  </button>
-
-  <button class="goldbtn" onclick="tab('recharge')">
-    RECHARGE
-  </button>
-</div>
-
-<div class="grid">
-  <div class="stat">
-    <small>INVITED MEMBERS</small>
-    <strong id="teamCount">0</strong>
-  </div>
-  <div class="stat">
-    <small>PRODUCT PURCHASES</small>
-    <strong id="purchaseCount">0</strong>
-  </div>
-</div>
-
-<!-- PRODUCTS -->
-<section id="products" class="card">
-  <h3>OUR PRODUCTS</h3>
-  <p class="muted">Explore our available products.</p>
-  <div class="grid" id="productGrid"></div>
-</section>
-
-<!-- WALLET PAGE -->
-<section id="wallet" class="card hidden">
-  <h3>MY WALLET</h3>
-  <div class="stat">
-    Available balance
-    <strong id="walletBalance2">PGK 0.00</strong>
-  </div>
-  <div id="walletRecords"></div>
-</section>
-
-<!-- RECHARGE -->
-<section id="recharge" class="card hidden">
-  <h3>RECHARGE ACCOUNT</h3>
-
-  <div class="notice">
-    <b>Bank account details</b><br>
-    Account name: Jacob Martin<br>
-    Account number: 0001466960
-  </div>
-
-  <form id="paymentForm">
-
-    <label>Amount transferred (PGK)</label>
-    <input id="paymentAmount"
-    type="number" min="1" step="0.01" required>
-
-    <label>Transaction reference</label>
-    <input id="paymentReference" required>
-
-    <label>Payment confirmation screenshot</label>
-    <input id="paymentImage"
-    type="file" accept="image/*" required>
-
-    <button class="goldbtn">SUBMIT PAYMENT</button>
-
-  </form>
-
-  <p class="muted">
-    Your payment will remain pending until verified.
-  </p>
-</section>
-
-<!-- WITHDRAWAL -->
-<section id="withdraw" class="card hidden">
-
-<h3>WITHDRAWAL REQUEST</h3>
-
-<div class="notice">
-  Minimum withdrawal: <b>K40</b><br>
-  Submission hours: <b>10:30 AM – 4:30 PM</b><br>
-  Processing target: <b>24 hours</b><br>
-  All requests require administrator approval.
-</div>
-
-<form id="withdrawForm">
-
-<label>Amount</label>
-<input id="withdrawAmount"
-type="number" min="40" required>
-
-<label>Account name</label>
-<input id="withdrawName" required>
-
-<label>Bank account number</label>
-<input id="withdrawAccount" required>
-
-<button class="goldbtn">SUBMIT REQUEST</button>
-
-</form>
-
-</section>
-
-<!-- REFERRALS -->
-<section id="referral" class="card hidden">
-
-<h3>MY TEAM & INVITATIONS</h3>
-
-<div class="stat">
-  MY INVITATION CODE
-  <strong id="myCode">Loading...</strong>
-</div>
-
-<label>My referral link</label>
-<input id="myLink" readonly>
-
-<button class="goldbtn" onclick="copyReferral()">
-SHARE INVITATION LINK
-</button>
-
-<h3>REFERRAL INFORMATION</h3>
-
-<div class="notice">
-  Level 1: 15% eligible verified retail purchase reward.<br><br>
-  Level 2: 2% only where a separately disclosed,
-  lawful retail rewards programme supports it.<br><br>
-  Level 3: 1% only where a separately disclosed,
-  lawful retail rewards programme supports it.
-</div>
-
-<p class="muted">
-Rewards are subject to published terms and verified
-completed product sales. They are not guaranteed earnings.
-</p>
-
-</section>
-
-<!-- SUPPORT -->
-<section id="support" class="card hidden">
-
-<h3>CUSTOMER SUPPORT</h3>
-
-<p>Contact the Aurum Gold Shore support team.</p>
-
-<a href="https://t.me/aurumgoldshore"
-target="_blank" rel="noopener"
-class="goldbtn">
-✈ OFFICIAL TELEGRAM CHANNEL
-</a>
-
-<br><br>
-
-<a href="https://t.me/aurumgoldshore"
-target="_blank" rel="noopener"
-class="blackbtn">
-✈ CONTACT CUSTOMER AGENT
-</a>
-
-</section>
-
-<!-- HISTORY -->
-<section id="history" class="card hidden">
-<h3>MY TRANSACTION HISTORY</h3>
-<div id="historyList">No transactions available.</div>
-</section>
-
-<!-- MY ACCOUNT -->
-<section class="card">
-<h3>MY ACCOUNT</h3>
-<button class="blackbtn" onclick="tab('referral')">MY TEAM</button>
-<button class="blackbtn" onclick="tab('history')">TRANSACTION HISTORY</button>
-<button class="blackbtn" onclick="logout()">SIGN OUT</button>
-</section>
-
-</section>
-
-<!-- ADMIN DASHBOARD -->
-<section id="admin" class="hidden">
-
-<div class="card">
-<h2>ADMIN DASHBOARD</h2>
-<p>Administrator management centre</p>
-<span class="badge">SECURE ADMIN ACCESS</span>
-</div>
-
-<div class="grid">
-  <div class="stat">Customers<strong id="adminUsersCount">0</strong></div>
-  <div class="stat">Pending payments<strong id="adminPaymentCount">0</strong></div>
-  <div class="stat">Pending withdrawals<strong id="adminWithdrawCount">0</strong></div>
-  <div class="stat">Verified sales<strong id="adminSales">K0</strong></div>
-</div>
-
-<div class="card">
-<h3>REGISTERED CUSTOMERS</h3>
-<div id="adminUsers"></div>
-</div>
-
-<div class="card">
-<h3>PAYMENT CONFIRMATIONS</h3>
-<div id="adminPayments"></div>
-</div>
-
-<div class="card">
-<h3>WITHDRAWAL APPROVALS</h3>
-<div id="adminWithdrawals"></div>
-</div>
-
-<div class="card">
-<h3>ANNOUNCEMENTS</h3>
-<textarea id="announcementText"
-placeholder="Write your announcement"></textarea>
-<button class="goldbtn" onclick="publishAnnouncement()">
-PUBLISH ANNOUNCEMENT
-</button>
-</div>
-
-<button class="blackbtn" onclick="logout()">LOGOUT</button>
-
-</section>
-
-</main>
-
-<!-- NAVIGATION -->
-<nav id="bottomNav" class="nav hidden">
-<button onclick="tab('products')" class="active">
-<span>⌂</span>Home
-</button>
-<button onclick="tab('products')">
-<span>▦</span>Products
-</button>
-<button onclick="tab('support')">
-<span>✉</span>Support
-</button>
-<button onclick="tab('wallet')">
-<span>▣</span>Wallet
-</button>
-<button onclick="tab('history')">
-<span>♙</span>Me
-</button>
-</nav>
-
-<!-- WELCOME POPUP -->
-<div id="welcomeModal" class="modal hidden">
-<div class="modalbox">
-<h2>WELCOME TO AURUM GOLD SHORE</h2>
-<p>Your account dashboard is ready.</p>
-<p class="muted">
-Please check announcements and transaction records.
-</p>
-<button class="goldbtn" onclick="closeWelcome()">
-CONTINUE
-</button>
-</div>
-</div>
-
-<footer>
-<b>AURUM GOLD SHORE</b>
-<p>DISCOVER • EXPLORE • SHOP</p>
-<p>Customer Support: @aurumgoldshore</p>
-© 2026 Aurum Gold Shore
-</footer>
-
-<script>
-
-/*
-SECURE BACKEND REQUIRED.
-
-The frontend must connect to a real backend for:
-Registration, login, account balances, product purchases,
-payment screenshots, withdrawals, referral records,
-administrator access and transaction history.
-
-Administrator credentials must never be placed in this file.
-*/
-
-const API="/api";
-
-const productImages=[
-"il_fullxfull.7935549984_efpr.jpg",
-"IMG_db9efd95-391b-45d6-9f37-666089e7f9c4.jpg",
-"IMG_550e17ca-4268-4e6d-8869-d22ebfbc4be0.jpg",
-"IMG_2e18c787-2563-471e-b1ab-976bb516e3cc.jpg",
-"IMG_0bd36ffb-23a3-40a2-b064-bcaa8f0bcaef.jpg",
-"71LVvNF4fmL.AC_UY1100.jpg",
-"IMG_7426855f-8bd0-487d-8761-7b3659d73ab0.jpg"
-];
-
-function show(id){
-document.querySelectorAll("main > section").forEach(
-s=>s.classList.add("hidden")
-);
-document.getElementById(id).classList.remove("hidden");
-bottomNav.classList.add("hidden");
-}
-
-function tab(id){
-[
-"products","wallet","recharge","withdraw",
-"referral","support","history"
-].forEach(x=>document.getElementById(x).classList.add("hidden"));
-
-document.getElementById(id).classList.remove("hidden");
-bottomNav.classList.remove("hidden");
-}
-
-function pngPhone(id){
-let value=document.getElementById(id).value.replace(/\D/g,"");
-if(!/^\d{8}$/.test(value)){
-throw Error("Enter your 8-digit PNG mobile number after +675.");
-}
-return "675"+value;
-}
-
-async function request(path,data=null,method="POST"){
-let options={
-method,
-credentials:"same-origin",
-headers:{}
-};
-
-if(data instanceof FormData){
-options.body=data;
-}else if(data){
-options.headers["Content-Type"]="application/json";
-options.body=JSON.stringify(data);
-}
-
-let response=await fetch(API+path,options);
-let result=await response.json();
-
-if(!response.ok){
-throw Error(result.message||"Request failed");
-}
-return result;
-}
-
-function errorMessage(e){
-alert(e.message||"Unable to complete request.");
-}
-
-/* REGISTRATION */
-
-registerForm.onsubmit=async e=>{
-e.preventDefault();
-
-try{
-let phone=pngPhone("regPhone");
-
-let result=await request("/register",{
-phone,
-password:regPassword.value,
-referral:regReferral.value
-});
-
-alert(result.message||"Registration submitted.");
-show("login");
-
-}catch(e){errorMessage(e);}
-};
-
-/* LOGIN */
-
-loginForm.onsubmit=async e=>{
-e.preventDefault();
-
-try{
-let phone=pngPhone("loginPhone");
-
-let result=await request("/login",{
-phone,
-password:loginPassword.value
-});
-
-if(result.role==="admin"){
-show("admin");
-bottomNav.classList.add("hidden");
-await loadAdmin();
-}else{
-show("dashboard");
-await loadAccount();
-welcomeModal.classList.remove("hidden");
-tab("products");
-}
-
-}catch(e){errorMessage(e);}
-};
-
-/* ACCOUNT */
-
-async function loadAccount(){
-
-let a=await request("/account",null,"GET");
-
-customerName.textContent=a.name;
-walletBalance.textContent="PGK "+Number(a.balance).toFixed(2);
-walletBalance2.textContent="PGK "+Number(a.balance).toFixed(2);
-
-cumulative.textContent=
-"Verified transaction total: PGK "+
-Number(a.cumulative||0).toFixed(2);
-
-teamCount.textContent=a.referralCount||0;
-purchaseCount.textContent=a.purchaseCount||0;
-
-myCode.textContent=a.referralCode||"Not assigned";
-myLink.value=a.referralLink||"";
-
-historyList.replaceChildren();
-
-(a.history||[]).forEach(item=>{
-let div=document.createElement("div");
-div.className="record";
-div.textContent=item.description+" — "+item.status;
-historyList.appendChild(div);
-});
-
-walletRecords.textContent="Your account records are available above.";
-publicNews.textContent=(a.announcements||[]).join(" | ")||
-"No new announcements.";
-}
-
-function closeWelcome(){
-welcomeModal.classList.add("hidden");
-}
-
-/* PRODUCTS */
-
-productImages.forEach((src,i)=>{
-
-let card=document.createElement("div");
-card.className="product";
-
-let img=document.createElement("img");
-img.src=src;
-img.alt="Aurum product "+(i+1);
-
-let title=document.createElement("h4");
-title.textContent="Product "+(i+1);
-
-let price=document.createElement("p");
-price.className="muted";
-price.textContent="Price subject to product listing";
-
-let btn=document.createElement("button");
-btn.className="goldbtn";
-btn.textContent="VIEW PRODUCT";
-
-btn.onclick=()=>{
-alert("Product details and confirmed prices will be provided by the product catalogue.");
-};
-
-card.append(img,title,price,btn);
-productGrid.appendChild(card);
-
-});
-
-/* PAYMENT */
-
-paymentForm.onsubmit=async e=>{
-e.preventDefault();
-
-try{
-let form=new FormData();
-form.append("amount",paymentAmount.value);
-form.append("reference",paymentReference.value);
-form.append("proof",paymentImage.files[0]);
-
-await request("/payments",form);
-
-alert("Payment confirmation submitted for verification.");
-e.target.reset();
-
-}catch(e){errorMessage(e);}
-};
-
-/* WITHDRAWAL */
-
-withdrawForm.onsubmit=async e=>{
-e.preventDefault();
-
-try{
-
-let time=new Intl.DateTimeFormat("en-GB",{
-timeZone:"Pacific/Port_Moresby",
-hour:"2-digit",
-minute:"2-digit",
-hour12:false
-}).format(new Date());
-
-let [h,m]=time.split(":").map(Number);
-let minutes=h*60+m;
-
-if(minutes<630||minutes>990){
-alert("Withdrawal requests are accepted between 10:30 AM and 4:30 PM PNG time.");
-return;
-}
-
-let amount=Number(withdrawAmount.value);
-
-if(amount<40){
-alert("Minimum withdrawal is K40.");
-return;
-}
-
-await request("/withdrawals",{
-amount,
-accountName:withdrawName.value,
-accountNumber:withdrawAccount.value
-});
-
-alert("Withdrawal request submitted. Awaiting administrator approval.");
-e.target.reset();
-await loadAccount();
-
-}catch(e){errorMessage(e);}
-};
-
-/* REFERRAL */
-
-async function copyReferral(){
-try{
-await navigator.clipboard.writeText(myLink.value);
-alert("Referral link copied.");
-}catch(e){
-alert("Copy your referral link manually.");
-}
-}
-
-/* ADMIN */
-
-async function loadAdmin(){
-
-let data=await request("/admin/overview",null,"GET");
-
-adminUsersCount.textContent=data.userCount;
-adminPaymentCount.textContent=data.pendingPayments;
-adminWithdrawCount.textContent=data.pendingWithdrawals;
-adminSales.textContent="K"+data.sales;
-
-renderRecords("adminUsers",data.users);
-renderRecords("adminPayments",data.payments);
-renderRecords("adminWithdrawals",data.withdrawals);
-
-}
-
-function renderRecords(id,items){
-
-let el=document.getElementById(id);
-el.replaceChildren();
-
-if(!items||!items.length){
-el.textContent="No records available.";
-return;
-}
-
-items.forEach(item=>{
-let div=document.createElement("div");
-div.className="record";
-div.textContent=JSON.stringify(item);
-el.appendChild(div);
-});
-
-}
-
-async function publishAnnouncement(){
-
-let text=announcementText.value.trim();
-if(!text)return;
-
-try{
-await request("/admin/announcement",{text});
-alert("Announcement published.");
-announcementText.value="";
-}catch(e){errorMessage(e);}
-
-}
-
-/* LOGOUT */
-
-async function logout(){
-try{
-await request("/logout",{});
-}catch(e){}
-
-show("home");
-}
-
-/* REFERRAL LINK */
-
-let referral=new URLSearchParams(location.search).get("ref");
-
-if(referral){
-regReferral.value=referral;
-show("register");
-}
-
-</script>
-
+  <header class="topbar">
+    <a class="brand-small" href="#home">
+      <img src="file_00000000a34881fabf1a171b91cebef3.png" alt="Aurum Gold Shore logo">
+      <span>AURUM GOLD SHORE</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a class="pill" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <img class="hero-logo" src="file_00000000a34881fabf1a171b91cebef3.png" alt="Aurum Gold Shore">
+      <div class="eyebrow">Elegance • Quality • Timeless Style</div>
+      <h1>Discover the Beauty of Gold</h1>
+      <p>Explore our jewellery collection, from elegant bracelets to timeless pendants. Browse the collection and contact our team for current prices and availability.</p>
+      <a class="btn" href="#products">Explore Collection</a>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-head">
+        <div class="eyebrow">Our collection</div>
+        <h2>Featured Jewellery</h2>
+        <p>Choose a piece you love and ask us about its price, details and availability.</p>
+      </div>
+
+      <div class="products">
+        <article class="product">
+          <div class="product-image"><img src="il_fullxfull.7935549984_efpr.jpg" alt="Classic Gold Pendant" onerror="this.style.display='none'"></div>
+          <div class="product-body"><h3>Classic Gold Pendant</h3><p>A timeless pendant style for everyday elegance and special occasions.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
+        </article>
+        <article class="product">
+          <div class="product-image"><img src="IMG_db9efd95-391b-45d6-9f37-666089e7f9c4.jpg" alt="Elegant Bracelet" onerror="this.style.display='none'"></div>
+          <div class="product-body"><h3>Elegant Bracelet</h3><p>A graceful bracelet to complement your personal style.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
+        </article>
+        <article class="product">
+          <div class="product-image"><img src="IMG_550e17ca-4268-4e6d-8869-d22ebfbc4be0.jpg" alt="Golden Necklace" onerror="this.style.display='none'"></div>
+          <div class="product-body"><h3>Golden Necklace</h3><p>A refined necklace design that adds a classic finishing touch.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
+        </article>
+        <article class="product">
+          <div class="product-image"><img src="IMG_2e18c787-2563-471e-b1ab-976bb516e3cc.jpg" alt="Golden Jewellery Set" onerror="this.style.display='none'"></div>
+          <div class="product-body"><h3>Golden Jewellery Set</h3><p>A coordinated jewellery set for a polished, matching look.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
+        </article>
+        <article class="product">
+          <div class="product-image"><img src="IMG_0bd36ffb-23a3-40a2-b064-bcaa8f0bcaef.jpg" alt="Golden Ring" onerror="this.style.display='none'"></div>
+          <div class="product-body"><h3>Golden Ring</h3><p>A simple and elegant ring to mark a special moment or complete an outfit.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
+        </article>
+        <article class="product">
+          <div class="product-image"><img src="71LVvNF4fmL.AC_UY1100.jpg" alt="Golden Earrings" onerror="this.style.display='none'"></div>
+          <div class="product-body"><h3>Golden Earrings</h3><p>Beautiful earrings selected to bring a touch of gold to your look.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
+        </article>
+        <article class="product">
+          <div class="product-image"><img src="IMG_7426855f-8bd0-487d-8761-7b3659d73ab0.jpg" alt="Luxury Gold Anklet" onerror="this.style.display='none'"></div>
+          <div class="product-body"><h3>Luxury Gold Anklet</h3><p>A delicate anklet style for a distinctive finishing detail.</p><div class="price">Price: Contact us</div><a class="btn" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Enquire on Telegram</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head">
+        <div class="eyebrow">Aurum Gold Shore</div>
+        <h2>A Clear and Simple Shopping Experience</h2>
+        <p>Contact our team before paying so you can confirm the product and the total cost.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info"><div class="symbol">✧</div><h3>Explore</h3><p>Browse the jewellery collection and choose the item you are interested in.</p></div>
+        <div class="info"><div class="symbol">◇</div><h3>Confirm</h3><p>Ask for the current price, product details, availability and delivery arrangements.</p></div>
+        <div class="info"><div class="symbol">♧</div><h3>Get Support</h3><p>Contact the support team through our Telegram channel for assistance.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="notice"><strong>Shopping and payment notice:</strong> Prices, stock, product materials and delivery arrangements must be confirmed with the seller before payment. Keep your payment receipt. Never share your banking PIN, password or one-time verification code. This GitHub Pages website is a product catalogue only; it does not create customer accounts, hold money, process payments, or maintain live order balances.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">AURUM GOLD SHORE</div>
+    <div>Elegance • Quality • Timeless Style</div>
+    <div>Customer support: <a href="https://t.me/aurumgoldshore" target="_blank" rel="noopener">Telegram @aurumgoldshore</a></div>
+    <div>© <span id="year"></span> Aurum Gold Shore. All rights reserved.</div>
+  </footer>
+
+  <a class="telegram" href="https://t.me/aurumgoldshore" target="_blank" rel="noopener" aria-label="Open Aurum Gold Shore Telegram support">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 4.3 18.6 19c-.2 1-1 1.2-1.8.7l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L6 12.2 1.1 10.7c-1.1-.3-1.1-1.1.2-1.6L20.4 1.7c.9-.3 1.7.2 1.3 2.6Z"/></svg>
+  </a>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
