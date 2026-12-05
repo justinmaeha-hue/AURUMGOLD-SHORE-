@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Aurum Gold Shore | Admin Workspace</title>
+  <style>
+    :root{--gold:#d8b45a;--light:#f4df9b;--bg:#090909;--panel:#171717;--muted:#b8b1a2;--line:rgba(216,180,90,.28)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#f8f4e9;font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+    header{padding:18px 22px;border-bottom:1px solid var(--line);background:#101010;display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .brand{font-weight:800;letter-spacing:2px;color:var(--light)}
+    header a{color:var(--gold-light);color:var(--light);text-decoration:none}
+    main{max-width:1100px;margin:auto;padding:28px 18px 60px}
+    h1,h2,h3{font-family:Georgia,serif;color:var(--light)}
+    h1{font-size:clamp(2rem,5vw,3rem);margin:0}
+    h2{margin:0 0 12px}
+    .sub{color:var(--muted);margin:7px 0 24px}
+    .notice{padding:15px 17px;border:1px solid #8a7138;background:#211b0e;border-radius:12px;color:#ead9aa;margin:20px 0 25px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:20px 0 30px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px}
+    .card small{display:block;color:var(--muted);margin-bottom:8px}
+    .value{font-size:1.45rem;font-weight:800;color:var(--gold)}
+    .section{margin-top:28px}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    label{display:block;color:#e8dfca;margin:12px 0 6px}
+    input,textarea{width:100%;padding:12px;border:1px solid #51452b;border-radius:9px;background:#0d0d0d;color:white;font:inherit}
+    textarea{min-height:85px;resize:vertical}
+    button,.button{border:0;border-radius:24px;padding:11px 18px;background:linear-gradient(135deg,var(--light),var(--gold));color:#171208;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+    button.secondary{background:#292929;color:#f1dfb2;border:1px solid var(--line)}
+    .muted{color:var(--muted);font-size:.92rem}
+    .list{display:grid;gap:10px}
+    .item{padding:14px;border:1px solid var(--line);border-radius:10px;background:#111;display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .item strong{color:var(--light)}
+    .tag{font-size:.78rem;color:#e6d19a;border:1px solid var(--line);padding:3px 8px;border-radius:20px}
+    footer{text-align:center;color:#8e8778;border-top:1px solid var(--line);padding:20px;font-size:.85rem}
+    @media(max-width:560px){header{align-items:flex-start;flex-direction:column}.item{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">AURUM GOLD SHORE · ADMIN WORKSPACE</div>
+  <a href="index.html">← View customer website</a>
+</header>
+<main>
+  <h1>Admin Workspace</h1>
+  <p class="sub">A simple workspace for preparing and organising your jewellery catalogue.</p>
+
+  <div class="notice">
+    <strong>Prototype notice:</strong> This page is not connected to a secure database or customer accounts.
+    Changes made here are saved only in this browser on this device. They will not update the public shop
+    for other visitors. Do not enter customer personal information, passwords, payment details or bank records here.
+  </div>
+
+  <div class="grid">
+    <div class="card"><small>Workspace status</small><div class="value">Local prototype</div><span class="muted">No live backend connection</span></div>
+    <div class="card"><small>Catalogue items in this browser</small><div class="value" id="productCount">0</div><span class="muted">Locally saved product notes</span></div>
+    <div class="card"><small>Customer orders</small><div class="value">Not connected</div><span class="muted">Requires secure backend</span></div>
+  </div>
+
+  <section class="section card">
+    <h2>Catalogue notes</h2>
+    <p class="muted">Add private product-planning notes on this device. These notes do not change the live customer website.</p>
+    <form id="productForm">
+      <label for="productName">Product name</label>
+      <input id="productName" maxlength="80" placeholder="Example: Classic Gold Pendant" required>
+      <label for="productPrice">Display price or price note</label>
+      <input id="productPrice" maxlength="60" placeholder="Example: Contact us for price">
+      <label for="productDescription">Description</label>
+      <textarea id="productDescription" maxlength="300" placeholder="Short product description"></textarea>
+      <p style="margin-top:15px"><button type="submit">Save local note</button></p>
+    </form>
+    <div class="row" style="margin-top:25px"><h3 style="margin:0">Saved notes</h3><button class="secondary" type="button" id="clearNotes">Clear notes on this device</button></div>
+    <div id="productList" class="list"><p class="muted">No local notes saved yet.</p></div>
+  </section>
+
+  <section class="section card">
+    <h2>Features requiring a secure backend</h2>
+    <div class="list">
+      <div class="item"><div><strong>Administrator sign-in</strong><div class="muted">Secure role verification; no passwords stored in public HTML</div></div><span class="tag">Not connected</span></div>
+      <div class="item"><div><strong>Customer accounts and order records</strong><div class="muted">A shared database and access rules are required</div></div><span class="tag">Not connected</span></div>
+      <div class="item"><div><strong>Payment confirmation and refunds</strong><div class="muted">Must be checked against real payment records</div></div><span class="tag">Not connected</span></div>
+      <div class="item"><div><strong>Announcements and live catalogue updates</strong><div class="muted">Requires shared server-side storage</div></div><span class="tag">Not connected</span></div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="year"></span> Aurum Gold Shore · Admin prototype</footer>
+<script>
+  const STORAGE_KEY = 'ags_admin_catalogue_notes_v1';
+  const form = document.getElementById('productForm');
+  const list = document.getElementById('productList');
+  const count = document.getElementById('productCount');
+
+  function loadNotes() {
+    let notes = [];
+    try { notes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { notes = []; }
+    if (!Array.isArray(notes)) notes = [];
+    count.textContent = String(notes.length);
+    list.replaceChildren();
+    if (!notes.length) {
+      const empty = document.createElement('p');
+      empty.className = 'muted';
+      empty.textContent = 'No local notes saved yet.';
+      list.appendChild(empty);
+      return;
+    }
+    notes.forEach((note, index) => {
+      const item = document.createElement('div');
+      item.className = 'item';
+      const details = document.createElement('div');
+      const name = document.createElement('strong');
+      name.textContent = note.name;
+      const info = document.createElement('div');
+      info.className = 'muted';
+      info.textContent = [note.price, note.description].filter(Boolean).join(' · ');
+      details.append(name, info);
+      const remove = document.createElement('button');
+      remove.className = 'secondary';
+      remove.type = 'button';
+      remove.textContent = 'Delete';
+      remove.addEventListener('click', () => {
+        const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        current.splice(index, 1);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+        loadNotes();
+      });
+      item.append(details, remove);
+      list.appendChild(item);
+    });
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const notes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    notes.push({
+      name: document.getElementById('productName').value.trim(),
+      price: document.getElementById('productPrice').value.trim(),
+      description: document.getElementById('productDescription').value.trim()
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+    form.reset();
+    loadNotes();
+  });
+
+  document.getElementById('clearNotes').addEventListener('click', () => {
+    if (confirm('Clear all catalogue notes saved in this browser?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      loadNotes();
+    }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  loadNotes();
+</script>
+</body>
+</html>
